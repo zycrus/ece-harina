@@ -192,7 +192,7 @@ async function loadBanks() {
     state.manifest = await listBanks();
   } catch (err) {
     console.error(err);
-    setGate("Could not load the question banks. Check your connection and Firestore rules.");
+    setGate(`Could not load the question banks (${err.code || err.message}).`);
     return;
   }
   if (!state.manifest.length) {
