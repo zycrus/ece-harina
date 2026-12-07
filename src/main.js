@@ -1,4 +1,5 @@
 import "./style.css";
+import { initSlots, rewardCorrect } from "./slots.js";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
@@ -18,6 +19,7 @@ import {
 } from "./engine.js";
 
 const $ = (id) => document.getElementById(id);
+initSlots($("slotsPanel"));
 
 const state = {
   settings: { mc: "ad", mode: "w", shuffleQ: "y", shuffleC: "y" },
@@ -183,7 +185,7 @@ async function loadBanks() {
     $("resultsView").classList.add("hidden");
     $("quitBtn").classList.add("hidden");
     $("setupView").classList.remove("hidden");
-    $("headerSubtitle").textContent = "Adaptive Exam Mastery Trainer";
+    $("headerSubtitle").textContent = "Learn and Earn!";
     setGate("Sign in to load the question banks.");
     return;
   }
@@ -356,7 +358,10 @@ async function gradeCurrent(userAns) {
   const updated = updateProgress(state.progress.questions[String(q.id)], result.isCorrect);
   state.progress.questions[String(q.id)] = updated;
 
-  if (result.isCorrect) state.score += 1;
+  if (result.isCorrect) {
+    state.score += 1;
+    rewardCorrect();
+  }
   $("liveScore").textContent = `Score: ${state.score}`;
 
   if (q.show_options) {
@@ -435,6 +440,7 @@ document.addEventListener("keydown", (e) => {
     return;
   }
   if ($("quizView").classList.contains("hidden")) return;
+  if (e.target.closest?.("#slotsPanel")) return;
   const q = state.questions[state.index];
   if (!q) return;
 
