@@ -9,3 +9,8 @@ firebase-debug.log*
 serviceAccountKey.json
 *.pem
 .DS_Store
+
+# Private question banks + seeding credentials - never commit these
+exams-private/
+.env.seed
+serviceAccount*.json

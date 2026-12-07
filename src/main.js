@@ -8,6 +8,7 @@ import {
 } from "firebase/auth";
 import { auth, firebaseEnabled } from "./firebase.js";
 import { loadProgress, saveProgress } from "./store.js";
+import { fetchBank, listBanks } from "./banks.js";
 import {
   buildSession,
   evaluateAnswer,
@@ -17,7 +18,6 @@ import {
 } from "./engine.js";
 
 const $ = (id) => document.getElementById(id);
-const BASE = import.meta.env.BASE_URL; // honours VITE_BASE_PATH
 
 const state = {
   settings: { mc: "ad", mode: "w", shuffleQ: "y", shuffleC: "y" },
@@ -38,16 +38,10 @@ const state = {
 const escapeHtml = (s) =>
   String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-async function fetchJson(url) {
-  const res = await fetch(url, { cache: "no-cache" });
-  if (!res.ok) throw new Error(`${url}: ${res.status}`);
-  return res.json();
-}
-
 async function loadExam(id) {
   if (state.examCache[id]) return state.examCache[id];
   const entry = state.manifest.find((e) => e.id === id);
-  const raw = await fetchJson(`${BASE}exams/${id}.json`);
+  const raw = await fetchBank(id);
   const exam = normalizeExam(raw, entry?.exam || id.toUpperCase());
   state.examCache[id] = exam;
   return exam;
@@ -102,7 +96,7 @@ function setupAuthUI() {
   const userLabel = $("userLabel");
 
   if (!auth) {
-    userLabel.textContent = firebaseEnabled ? "Local progress" : "Local progress (Firebase not configured)";
+    userLabel.textContent = firebaseEnabled ? "Offline" : "Firebase not configured";
     openBtn.classList.add("hidden");
     signOutBtn.classList.add("hidden");
     return;
@@ -156,26 +150,57 @@ function setupAuthUI() {
       openBtn.classList.add("hidden");
       signOutBtn.classList.remove("hidden");
     } else {
-      userLabel.textContent = "Signed out (local progress)";
+      userLabel.textContent = "Signed out";
       openBtn.classList.remove("hidden");
       signOutBtn.classList.add("hidden");
     }
-    if (state.fileId) await refreshSummary();
+    await loadBanks();
   });
 }
 
 // ---------- setup view ----------
-async function init() {
-  setupAuthUI();
-  try {
-    const data = await fetchJson(`${BASE}exams/index.json`);
-    state.manifest = data.exams || [];
-  } catch (err) {
-    console.error(err);
-    alert("Could not load the exam list.");
+function setGate(msg) {
+  const gated = Boolean(msg);
+  const note = $("gateNotice");
+  note.textContent = msg || "";
+  note.classList.toggle("hidden", !gated);
+  $("summaryPanel").classList.toggle("hidden", gated);
+  $("fileSelect").disabled = gated;
+  $("startBtn").disabled = gated;
+}
+
+async function loadBanks() {
+  const sel = $("fileSelect");
+  const prev = state.fileId;
+  state.examCache = {};
+
+  if (!state.user) {
+    state.manifest = [];
+    state.fileId = "";
+    state.exam = null;
+    sel.innerHTML = "";
+    $("quizView").classList.add("hidden");
+    $("resultsView").classList.add("hidden");
+    $("quitBtn").classList.add("hidden");
+    $("setupView").classList.remove("hidden");
+    $("headerSubtitle").textContent = "Adaptive Exam Mastery Trainer";
+    setGate("Sign in to load the question banks.");
     return;
   }
-  const sel = $("fileSelect");
+
+  try {
+    state.manifest = await listBanks();
+  } catch (err) {
+    console.error(err);
+    setGate("Could not load the question banks. Check your connection and Firestore rules.");
+    return;
+  }
+  if (!state.manifest.length) {
+    setGate("No question banks found. Upload them with `npm run seed` (see README).");
+    return;
+  }
+
+  setGate("");
   sel.innerHTML = "";
   state.manifest.forEach((f) => {
     const opt = document.createElement("option");
@@ -183,10 +208,20 @@ async function init() {
     opt.textContent = f.exam || f.id;
     sel.appendChild(opt);
   });
-  if (state.manifest.length) {
-    sel.value = state.manifest[0].id;
-    await loadFileSummary();
+  sel.value = state.manifest.some((f) => f.id === prev) ? prev : state.manifest[0].id;
+  await loadFileSummary();
+}
+
+async function init() {
+  setupAuthUI();
+  if (!auth) {
+    setGate(
+      firebaseEnabled
+        ? "Firebase failed to start. Check the browser console."
+        : "Firebase is not configured. Fill in the VITE_FIREBASE_* values in .env."
+    );
   }
+  // With Firebase configured, onAuthStateChanged (in setupAuthUI) calls loadBanks().
 }
 
 async function refreshSummary() {

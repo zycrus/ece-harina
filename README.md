@@ -18,6 +18,7 @@ npm run dev               # http://localhost:5173  (uses .env, pre-filled for ec
    `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`,
    `VITE_FIREBASE_STORAGE_BUCKET`, `VITE_FIREBASE_MESSAGING_SENDER_ID`, `VITE_FIREBASE_APP_ID`
    (values are in your local `.env`).
+   Do **not** add the service-account key to GitHub - it is only used locally for `npm run seed`.
 4. Push to `main` → the **Deploy to GitHub Pages** workflow builds and publishes the site at
    `https://<user>.github.io/<repo>/`.
 5. **Firebase console → Authentication → Settings → Authorized domains:** add `<user>.github.io`
@@ -57,9 +58,28 @@ Vite only exposes `VITE_*` variables, at **build time**. Firebase web config val
 not secrets (access is enforced by Auth + `firestore.rules`), but never put service-account keys in
 any `VITE_` variable. If values are missing, the app still works with progress in `localStorage`.
 
-## Exams
-Question banks live in `public/exams/*.json`. `npm run dev|build` regenerates
-`public/exams/index.json` automatically — drop in a new JSON file and push.
+## Question banks (private, in Firestore)
+The banks are **not** in this repo or the website bundle. They are stored in Firestore and only
+readable by signed-in users (`firestore.rules`):
+
+- `examIndex/{id}` → `{ exam, count, order }` (dropdown list)
+- `exams/{id}` → `{ exam, questions: [...] }`
+- `users/{uid}/progress/{id}` → each user's progress
+
+**Upload / update them** (admin only, from your own computer):
+1. Put your exam `*.json` files in `./exams-private/` (git-ignored).
+2. Firebase console → Project settings → Service accounts → **Generate new private key** →
+   save as `./serviceAccountKey.json` (git-ignored). Never commit it.
+3. Run:
+   ```bash
+   npm run seed:dry   # preview
+   npm run seed       # upload
+   ```
+4. Publish the rules once: `npm run deploy:rules`.
+
+Re-running `seed` overwrites the banks, so editing a question is: change the local JSON → `npm run seed`.
+Note: anything the browser can read, a signed-in user can read - this hides the questions from the
+repo and from anonymous visitors, not from someone who has an account.
 
 ## Progress storage
 - Signed in: Firestore `users/{uid}/progress/{examId}`

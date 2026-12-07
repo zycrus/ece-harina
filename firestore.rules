@@ -1,10 +1,23 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+
     // Each signed-in user can only read/write their own progress.
     match /users/{uid}/progress/{examId} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
-    // Everything else is denied by default.
+
+    // Question banks: readable by signed-in users only, never writable from the client.
+    // (Uploads are done with the Admin SDK via `npm run seed`, which bypasses these rules.)
+    //
+    // To make the banks readable without signing in, change `request.auth != null` to `true`.
+    match /examIndex/{examId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+    match /exams/{examId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
   }
 }
