@@ -1,0 +1,331 @@
+{
+  "exam": "Physics for Engineers - Review Exam 1",
+  "sessions_completed": 0,
+  "questions": [
+    {
+      "id": 1,
+      "type": "concept",
+      "question": "The area under a velocity-versus-time graph of an object is:",
+      "options": {
+        "A": "The displacement of the object.",
+        "B": "The distance traveled by the object.",
+        "C": "The acceleration of the object.",
+        "D": "The speed of the object."
+      },
+      "answer": "A",
+      "explanation": "Integrating velocity with respect to time (the area under a v-t graph) gives displacement."
+    },
+    {
+      "id": 2,
+      "type": "solving",
+      "question": "What is the frequency of a 4 cm sound wave in air? Speed of sound in air is 332 m/s",
+      "options": {
+        "A": "830 Hz",
+        "B": "8300 Hz",
+        "C": "13.28 Hz",
+        "D": "1328 Hz"
+      },
+      "answer": "B",
+      "explanation": "Using f = v / lambda = 332 m/s / 0.04 m = 8300 Hz."
+    },
+    {
+      "id": 3,
+      "type": "solving",
+      "question": "An object initially has 10 J of kinetic energy. Two forces act on it, one performing 40 J of work and the other (friction) performing -20 J. What is the final kinetic energy of this object?",
+      "options": {
+        "A": "30 J",
+        "B": "70 J",
+        "C": "50 J",
+        "D": "20 J"
+      },
+      "answer": "A",
+      "explanation": "By the work-energy theorem, KE_f = KE_i + W_net = 10 J + 40 J - 20 J = 30 J."
+    },
+    {
+      "id": 4,
+      "type": "solving",
+      "question": "Tiger Woods hit a golf ball at a velocity of 80 m/s. The head of his club was in contact with the 50 g ball for 0.40 ms. What is the average force acting on the golf ball during impact?",
+      "options": {
+        "A": "10 kN",
+        "B": "100 kN",
+        "C": "5 kN",
+        "D": "1 kN"
+      },
+      "answer": "A",
+      "explanation": "F_avg = (m * delta_v) / delta_t = (0.050 kg * 80 m/s) / (0.40 x 10^-3 s) = 4 / 0.0004 = 10,000 N = 10 kN."
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "question": "The period of the simple harmonic motion is ______ its amplitude.",
+      "options": {
+        "A": "independent of",
+        "B": "directly proportional to",
+        "C": "inversely proportional to",
+        "D": "proportional to the square of"
+      },
+      "answer": "A",
+      "explanation": "For an ideal simple harmonic oscillator, the period T depends on mass/spring constant or length/gravity, not on amplitude."
+    },
+    {
+      "id": 6,
+      "type": "solving",
+      "question": "A sound wave in a certain material has a wavelength of 10 cm and frequency of 2000 Hz. What is the velocity of the sound wave?",
+      "options": {
+        "A": "200 m/s",
+        "B": "20,000 m/s",
+        "C": "20 m/s",
+        "D": "0.05 m/s"
+      },
+      "answer": "A",
+      "explanation": "v = lambda * f = (0.10 m) * (2000 Hz) = 200 m/s."
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "question": "Momentum is conserved, kinetic energy is NOT conserved, and the objects stick together. This refers to what type of collision.",
+      "options": {
+        "A": "Perfectly Inelastic",
+        "B": "Elastic",
+        "C": "Partially Inelastic",
+        "D": "Explosive"
+      },
+      "answer": "A",
+      "explanation": "When two bodies stick together after colliding while conserving momentum and losing kinetic energy, the collision is perfectly (completely) inelastic."
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "question": "A light plastic cart and a heavy steel cart are both pushed with the same force for 1.0 s, starting from rest. After the force is removed, the momentum of the light plastic cart is ______ that of the heavy steel cart.",
+      "options": {
+        "A": "equal to",
+        "B": "greater than",
+        "C": "less than",
+        "D": "twice"
+      },
+      "answer": "A",
+      "explanation": "Impulse J = F * delta_t = delta_p. Since both carts experience the same force for the same time interval starting from rest, their final momenta are equal."
+    },
+    {
+      "id": 9,
+      "type": "solving",
+      "question": "What is the intensity of a sound wave (in watt/m^2) in air at standard conditions if its frequency is 1 kilohertz and its amplitude is 0.1 cm?",
+      "options": {
+        "A": "8,380",
+        "B": "838",
+        "C": "83.8",
+        "D": "8,3800"
+      },
+      "answer": "A",
+      "explanation": "Using I = 1/2 * rho * v * omega^2 * A^2 with rho ≈ 1.2 kg/m^3, v ≈ 343 m/s, f = 1000 Hz, and A = 0.001 m gives ~8,380 W/m^2."
+    },
+    {
+      "id": 10,
+      "type": "solving",
+      "question": "At the surface of the earth, an object of mass m has weight w. If this object is transported to an altitude that's twice the radius of the earth, then, at the new location,",
+      "options": {
+        "A": "its mass is m and its weight is w/9",
+        "B": "its mass is m and its weight is w/4",
+        "C": "its mass is m/9 and its weight is w/9",
+        "D": "its mass is m and its weight is w/3"
+      },
+      "answer": "A",
+      "explanation": "Mass is invariant (m). Distance from Earth's center is r = R_E + 2R_E = 3R_E, so gravitational force/weight scales as 1/3^2 = w/9."
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "question": "The slope at a point on a velocity-versus-time graph of an object is:",
+      "options": {
+        "A": "The object's instantaneous acceleration at that point.",
+        "B": "The object's displacement at that point.",
+        "C": "The object's average speed.",
+        "D": "The net force on the object."
+      },
+      "answer": "A",
+      "explanation": "The derivative/slope dv/dt of a velocity-versus-time graph is instantaneous acceleration."
+    },
+    {
+      "id": 12,
+      "type": "solving",
+      "question": "A person weighs 150 pounds. What is the person's mass?",
+      "options": {
+        "A": "68 kg",
+        "B": "150 kg",
+        "C": "4.66 kg",
+        "D": "1470 kg"
+      },
+      "answer": "A",
+      "explanation": "150 lb / 2.205 lb/kg ≈ 68 kg (or ~4.66 slugs in Imperial mass units)."
+    },
+    {
+      "id": 13,
+      "type": "solving",
+      "question": "A man attaches a 2.0-kg block to a spring that obeys Hooke's Law and supplies 16 J of energy to stretch the spring. He releases the block; it oscillates with period 0.30 s. What is the amplitude?",
+      "options": {
+        "A": "19 cm",
+        "B": "19 m",
+        "C": "8.0 cm",
+        "D": "0.19 cm"
+      },
+      "answer": "A",
+      "explanation": "k = 4 * pi^2 * m / T^2 = 4 * pi^2 * 2.0 / 0.30^2 ≈ 877.3 N/m. From E = 1/2 k A^2, A = sqrt(2 * 16 / 877.3) ≈ 0.191 m = 19 cm."
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "question": "A perfectly elastic collision is a collision that:",
+      "options": {
+        "A": "conserves kinetic energy",
+        "B": "sticks the objects together",
+        "C": "does not conserve momentum",
+        "D": "loses all mechanical energy"
+      },
+      "answer": "A",
+      "explanation": "In a perfectly elastic collision in an isolated system, both linear momentum and total kinetic energy are conserved."
+    },
+    {
+      "id": 15,
+      "type": "solving",
+      "question": "A pool cue striking a stationary billiard ball with mass 0.25 kg gives the ball a speed of 2 m/s. If the force of the cue on the ball was 25 N, over what distance did this force act?",
+      "options": {
+        "A": "2 cm",
+        "B": "0.2 m",
+        "C": "8 cm",
+        "D": "4 cm"
+      },
+      "answer": "A",
+      "explanation": "By work-energy: F * d = 1/2 m v^2 -> 25 * d = 0.5 * 0.25 * 2^2 = 0.5 J -> d = 0.02 m = 2 cm."
+    },
+    {
+      "id": 16,
+      "type": "solving",
+      "question": "A stationary passenger car of a train is set into motion by the impact of a moving locomotive. What is the impulse delivered to the car if it has a velocity of 11 m/s immediately after the collision? The weight of the car is 56.8 kN.",
+      "options": {
+        "A": "63.7 kN·s",
+        "B": "624.8 kN·s",
+        "C": "51.6 kN·s",
+        "D": "63.7 N·s"
+      },
+      "answer": "A",
+      "explanation": "m = W / g = 56.8 kN / 9.81 m/s^2 ≈ 5.79 x 10^3 kg. Impulse J = delta_p = m * v ≈ 5790 * 11 ≈ 63.7 kN·s."
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "question": "Robert pushes the box to the left at constant speed. In doing so, Robert does ______ work on the box.",
+      "options": {
+        "A": "positive",
+        "B": "negative",
+        "C": "zero",
+        "D": "infinite"
+      },
+      "answer": "A",
+      "explanation": "Since Robert pushes in the direction of the box's displacement (to the left), the force and displacement are in the same direction, doing positive work."
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "question": "In an inelastic collision,",
+      "options": {
+        "A": "momentum is conserved",
+        "B": "kinetic energy is conserved",
+        "C": "impulse is conserved",
+        "D": "force is conserved"
+      },
+      "answer": "A",
+      "explanation": "In an isolated inelastic collision, linear momentum is conserved while kinetic energy is not."
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "question": "Kinetic energy is:",
+      "options": {
+        "A": "1/2 mass times speed-squared",
+        "B": "Mass times velocity",
+        "C": "Velocity per unit mass",
+        "D": "The area under the force curve in a force-versus-time graph"
+      },
+      "answer": "A",
+      "explanation": "Translational kinetic energy is KE = (1/2) m v^2."
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "question": "Impulse is:",
+      "options": {
+        "A": "The area under the force curve in a force-versus-time graph",
+        "B": "The time interval that a force lasts",
+        "C": "A force that is applied very suddenly",
+        "D": "A force that is applied at a random time"
+      },
+      "answer": "A",
+      "explanation": "Impulse J = integral(F dt) equals the area under a force-versus-time (F-t) graph and equals change in momentum."
+    },
+    {
+      "id": 21,
+      "type": "concept",
+      "question": "We can say that a mechanical system is \"conservative\" when the",
+      "options": {
+        "A": "sum of the kinetic energy and potential energy of the system remains the same.",
+        "B": "kinetic energy of the system remains the same.",
+        "C": "potential energy of the system remains the same.",
+        "D": "linear momentum of the system remains the same."
+      },
+      "answer": "A",
+      "explanation": "When only conservative forces do work, total mechanical energy (KE + PE) is conserved."
+    },
+    {
+      "id": 22,
+      "type": "concept",
+      "question": "If we float some ice in a glass of water with about 10% of it floats above the water surface, then as the ice melts, what happens to the water level in the glass?",
+      "options": {
+        "A": "It remains unchanged.",
+        "B": "It rises 10% of the volume of the ice that melts.",
+        "C": "It drops to lower level.",
+        "D": "It rises, but not as much as the 10% indicated in answer A."
+      },
+      "answer": "A",
+      "explanation": "By Archimedes' principle, floating ice displaces water equal to its own weight, so melting leaves the water level unchanged."
+    },
+    {
+      "id": 23,
+      "type": "solving",
+      "question": "An escalator is used to move 20 people (60 kg each) per minute from the first floor of a department store to the second floor, 5 m above. The escalator is 30° with the horizontal. Neglecting friction, how much power is required?",
+      "options": {
+        "A": "980 W",
+        "B": "940 W",
+        "C": "900 W",
+        "D": "860 W"
+      },
+      "answer": "A",
+      "explanation": "P = m g h / t = (20 * 60 kg * 9.8 m/s^2 * 5 m) / 60 s = 980 W."
+    },
+    {
+      "id": 24,
+      "type": "concept",
+      "question": "The work done by a dissipative force like friction is",
+      "options": {
+        "A": "always negative",
+        "B": "always positive",
+        "C": "always zero",
+        "D": "none of the choices"
+      },
+      "answer": "A",
+      "explanation": "Friction opposes relative displacement (180° angle), so the work done by kinetic friction is always negative."
+    },
+    {
+      "id": 25,
+      "type": "concept",
+      "question": "Momentum is:",
+      "options": {
+        "A": "Mass times velocity.",
+        "B": "1/2 mass times speed-squared.",
+        "C": "Velocity per unit mass.",
+        "D": "The area under the force curve in a force-versus-time graph."
+      },
+      "answer": "A",
+      "explanation": "Linear momentum is defined as p = m v."
+    }
+  ]
+}

@@ -1,0 +1,656 @@
+{
+  "exam": "Elec 03-01 to Elec 03-06 DC Circuits",
+  "sessions_completed": 0,
+  "questions": [
+    {
+      "id": 1,
+      "type": "concept",
+      "question": "If a resistance to which a constant voltage is applied is halved, what power dissipation will result?",
+      "options": {
+        "A": "Doubled",
+        "B": "Halved",
+        "C": "Stays the same",
+        "D": "Quadrupled"
+      },
+      "answer": "A",
+      "explanation": "Since P = V² / R at constant voltage V, halving R doubles power dissipation P."
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "question": "If the reference point is changed to the earth point then any voltage taken w.r.t. the earth is known as",
+      "options": {
+        "A": "Absolute potential",
+        "B": "Earth ground",
+        "C": "Relative voltage",
+        "D": "Absolute point"
+      },
+      "answer": "A",
+      "explanation": "Potential measured with respect to earth (ground) reference is referred to as absolute potential."
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "question": "What is the significance of connecting loads in parallel?",
+      "options": {
+        "A": "It makes power consumption less",
+        "B": "It provides greater efficiency",
+        "C": "It increases the safety factor",
+        "D": "It allows independent operations of loads"
+      },
+      "answer": "D",
+      "explanation": "Parallel connection applies full source voltage to each branch so individual loads can be switched or operated independently."
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "question": "Which of the following safety rules should be observed while working on live electric circuit?",
+      "options": {
+        "A": "Keep yourself well insulated from earth ground.",
+        "B": "When making measurements in a live circuit place one hand behind your back or in your pocket.",
+        "C": "Make resistance measurements only in a live circuit.",
+        "D": "Both A and B."
+      },
+      "answer": "D",
+      "explanation": "Staying insulated from ground and using one hand reduce shock current paths across the body; resistance should never be measured on a live circuit."
+    },
+    {
+      "id": 5,
+      "type": "solving",
+      "question": "Two ac sources feed a common variable resistive load as shown in figure. Under the maximum power transfer condition, what is the power absorbed by the load resistance R_L?",
+      "options": {
+        "A": "526 W",
+        "B": "562 W",
+        "C": "625 W",
+        "D": "652 W"
+      },
+      "answer": "C",
+      "explanation": "Thevenin equivalent gives V_th = 100∠0° V and Z_th = (3 + j4) Ω. For maximum power transfer, R_L = |Z_th| = 5 Ω, so P_L = [100 / |(3 + j4) + 5|]² × 5 = (100² / 80) × 5 = 625 W."
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "question": "The hot resistance of an incandescent lamp is about ____ times its cold resistance.",
+      "options": {
+        "A": "10",
+        "B": "50",
+        "C": "5",
+        "D": "100"
+      },
+      "answer": "A",
+      "explanation": "Because tungsten has a positive temperature coefficient of resistance, a glowing filament's hot resistance is roughly 10 times its cold resistance."
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "question": "If a resistor in a series circuit is shorted, the series current, I,",
+      "options": {
+        "A": "decreases",
+        "B": "stays the same.",
+        "C": "increases.",
+        "D": "drops to zero."
+      },
+      "answer": "C",
+      "explanation": "Shorting a series resistor reduces total circuit resistance while source voltage remains unchanged, so series current I increases."
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "question": "The equivalent wye element of 3 equal resistors each equal to R and connected in delta is",
+      "options": {
+        "A": "R",
+        "B": "R/3",
+        "C": "3/2 R",
+        "D": "3R"
+      },
+      "answer": "B",
+      "explanation": "For equal delta resistors R_Δ = R, each equivalent wye resistor is R_Y = R_Δ / 3 = R / 3."
+    },
+    {
+      "id": 9,
+      "type": "solving",
+      "question": "A coil of aluminum wire has a resistance of 50 Ω when its temperature is 0°C. Determine its resistance at 100°C if the temperature coefficient of resistance of aluminum at 0°C is 0.0038/°C.",
+      "options": {
+        "A": "69 Ω",
+        "B": "65 Ω",
+        "C": "96 Ω",
+        "D": "90 Ω"
+      },
+      "answer": "A",
+      "explanation": "R = R_0(1 + α_0 ΔT) = 50 × [1 + 0.0038 × (100 - 0)] = 50 × 1.38 = 69 Ω."
+    },
+    {
+      "id": 10,
+      "type": "solving",
+      "question": "A certain factory takes 250 A at 220 V. It is supplied through a pair of feeders 73.2 meters long and 1.29 cm² in cross section. What voltage must be maintained at the supply end of the feeders? (Use ρ = 1.78 μΩ-cm)",
+      "options": {
+        "A": "111.5 V",
+        "B": "222.5 V",
+        "C": "333.5 V",
+        "D": "444.5 V"
+      },
+      "answer": "B",
+      "explanation": "With pair of feeders of length 73.2 m each, R_feeder = 1.78×10⁻⁶ × (73.2×100)/1.29 ≈ 0.01 Ω, drop V_drop = 250 × 0.01 = 2.5 V, so V_s = 220 + 2.5 = 222.5 V."
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "question": "A wire with a smaller cross-sectional area will produce:",
+      "options": {
+        "A": "less heat",
+        "B": "more conductance",
+        "C": "less resistance",
+        "D": "more heat"
+      },
+      "answer": "D",
+      "explanation": "Smaller cross-sectional area increases resistance (R = ρl/A), producing greater I²R heating for a given current."
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "question": "Halving the cross-sectional area of a conductor will:",
+      "options": {
+        "A": "Not affect the resistance.",
+        "B": "Quarter the resistance.",
+        "C": "Half the resistance.",
+        "D": "Double the resistance."
+      },
+      "answer": "D",
+      "explanation": "Since R = ρl/A is inversely proportional to cross-sectional area A, halving A doubles the resistance."
+    },
+    {
+      "id": 13,
+      "type": "solving",
+      "question": "An aluminum wire has a resistance of 50 Ω at 20°C. The wire is heated to a temperature of 100°C. Determine the resistance of the wire at 100°C, assuming that the temperature coefficient of resistance at 0°C is 0.004/°C",
+      "options": {
+        "A": "64.81 Ω",
+        "B": "61.84 Ω",
+        "C": "68.14 Ω",
+        "D": "63.16 Ω"
+      },
+      "answer": "A",
+      "explanation": "Using inferred zero-resistance temperature |T_0| ≈ 250°C (1/0.004 = 250), α_20 = 1/(250 + 20) ≈ 0.0037/°C, so R_100 = 50[1 + 0.0037(100 - 20)] = 64.81 Ω."
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "question": "In Norton's Theorem, the short circuit current is obtained by",
+      "options": {
+        "A": "opening the load terminals",
+        "B": "shorting the load terminals",
+        "C": "opening the voltage source",
+        "D": "shorting the voltage source"
+      },
+      "answer": "B",
+      "explanation": "The Norton current I_N is the current flowing through a short circuit placed across the output (load) terminals."
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "question": "Delta to wye or wye to delta transformation technique is applied to a ____ network.",
+      "options": {
+        "A": "one-terminal",
+        "B": "two-terminal",
+        "C": "three-terminal",
+        "D": "complex"
+      },
+      "answer": "C",
+      "explanation": "Δ–Y and Y–Δ conversions transform three-terminal resistive networks."
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "question": "If the diameter of a wire is doubled, its current carrying capacity becomes",
+      "options": {
+        "A": "one-fourth",
+        "B": "half",
+        "C": "twice",
+        "D": "four times"
+      },
+      "answer": "D",
+      "explanation": "Cross-sectional area scales with diameter squared (A = πd²/4), so doubling diameter increases area by 4× and current capacity by four times."
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "question": "If a resistance element is part of two loops, how many voltage drops must be calculated for that component?",
+      "options": {
+        "A": "Two",
+        "B": "None",
+        "C": "One",
+        "D": "Three"
+      },
+      "answer": "A",
+      "explanation": "Each mesh/loop current passing through a shared branch produces a voltage drop term in that loop's KVL equation (two loop drop terms)."
+    },
+    {
+      "id": 18,
+      "type": "solving",
+      "question": "Find the equivalent resistance of the figure shown below (20 Ω in parallel with [10 Ω in series with (20 Ω || 20 Ω)]).",
+      "options": {
+        "A": "10 ohms",
+        "B": "20 ohms",
+        "C": "15 ohms",
+        "D": "5 ohms"
+      },
+      "answer": "A",
+      "explanation": "Two 20 Ω branches in parallel give 10 Ω; adding 10 Ω in series gives 20 Ω; 20 Ω in parallel with the outer 20 Ω gives 10 Ω."
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "question": "Suppose you double the voltage in a simple dc circuit and cut the resistance in half. The current will become:",
+      "options": {
+        "A": "Four times as great",
+        "B": "Twice as great",
+        "C": "The same as it was before",
+        "D": "Half as great"
+      },
+      "answer": "A",
+      "explanation": "By Ohm's law I = V/R, doubling V (2×) and halving R (÷ 0.5 = 2×) multiplies current by 2 × 2 = 4×."
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "question": "In a series circuit, the current, I, is",
+      "options": {
+        "A": "different in each resistor.",
+        "B": "the same everywhere.",
+        "C": "the highest near the positive and negative terminals of the voltage source.",
+        "D": "different at all, the largest resistance has"
+      },
+      "answer": "B",
+      "explanation": "In a single series path with no branches, the same current flows through every series element."
+    },
+    {
+      "id": 21,
+      "type": "concept",
+      "question": "When a material becomes a superconductor, its resistivity becomes",
+      "options": {
+        "A": "very small",
+        "B": "zero",
+        "C": "about 10% of normal value",
+        "D": "about 20% of normal value"
+      },
+      "answer": "B",
+      "explanation": "Below its critical temperature, a superconductor exhibits zero electrical resistance and zero resistivity."
+    },
+    {
+      "id": 22,
+      "type": "concept",
+      "question": "\"The sum of the emf's and potential differences around a closed loop equals zero\" is a consequence of:",
+      "options": {
+        "A": "Newton's third law",
+        "B": "Newton's second law",
+        "C": "Conservation of energy",
+        "D": "Conservation of charge"
+      },
+      "answer": "C",
+      "explanation": "Kirchhoff's voltage law (KVL) reflects conservation of energy around any closed path."
+    },
+    {
+      "id": 23,
+      "type": "solving",
+      "question": "Two (2) 115-V incandescent lamps A and B are connected in series across a 230-V source. If lamp A is rated 75 watts and lamp B is rated 50 watts, determine the current drawn by the series connection.",
+      "options": {
+        "A": "0.52 A",
+        "B": "0.48 A",
+        "C": "0.64 A",
+        "D": "0.57 A"
+      },
+      "answer": "A",
+      "explanation": "R_A = 115² / 75 = 176.33 Ω and R_B = 115² / 50 = 264.5 Ω, giving R_T = 440.83 Ω; I_T = 230 V / 440.83 Ω ≈ 0.52 A."
+    },
+    {
+      "id": 24,
+      "type": "concept",
+      "question": "A network contains linear resistors and ideal voltage sources. If values of all the resistors are doubled, then the voltage across each resistor is",
+      "options": {
+        "A": "increase by 4 times",
+        "B": "half",
+        "C": "doubled",
+        "D": "no change"
+      },
+      "answer": "D",
+      "explanation": "In a circuit with only ideal voltage sources and linear resistors where all resistances scale by the same factor, node/branch voltages remain unchanged."
+    },
+    {
+      "id": 25,
+      "type": "concept",
+      "question": "Which of the following is neither a basic physical law nor derivable from one?",
+      "options": {
+        "A": "Ohm's law",
+        "B": "Coulomb's law",
+        "C": "Kirchhoff's first law",
+        "D": "Kirchhoff's second law"
+      },
+      "answer": "A",
+      "explanation": "Ohm's law (V = IR) is an empirical material/circuit relation rather than a fundamental conservation/field law like Coulomb's law or KCL/KVL."
+    },
+    {
+      "id": 26,
+      "type": "concept",
+      "question": "Which of the following is the poorest conductor of electricity?",
+      "options": {
+        "A": "Aluminum",
+        "B": "Nichrome",
+        "C": "Copper",
+        "D": "All of the above"
+      },
+      "answer": "B",
+      "explanation": "Among the listed materials, nichrome has much higher electrical resistivity than copper and aluminum."
+    },
+    {
+      "id": 27,
+      "type": "concept",
+      "question": "If a resistor in a series circuit becomes open, how much is the voltage across each of the remaining resistors that are still good?",
+      "options": {
+        "A": "Each good resistor has the full value of applied voltage.",
+        "B": "The applied voltage is split evenly among the good resistors.",
+        "C": "0 V.",
+        "D": "It cannot be determined."
+      },
+      "answer": "C",
+      "explanation": "An open circuit breaks current flow (I = 0), so by V = IR the voltage across every remaining good resistor is 0 V."
+    },
+    {
+      "id": 28,
+      "type": "concept",
+      "question": "A series circuit in which desired portions of the source voltage may be tapped off for use in equipment.",
+      "options": {
+        "A": "Voltage selector",
+        "B": "Dividing network",
+        "C": "Voltage trap",
+        "D": "Voltage divider"
+      },
+      "answer": "D",
+      "explanation": "A voltage divider uses series elements to tap off a fraction of the total source voltage."
+    },
+    {
+      "id": 29,
+      "type": "concept",
+      "question": "If a complex circuit is reduced to an equivalent circuit consisting of a single voltage source in series with a single resistor, this is an example of:",
+      "options": {
+        "A": "Norton's theorem",
+        "B": "Thevenin's theorem",
+        "C": "Ohm's law",
+        "D": "Kirchhoff's law"
+      },
+      "answer": "B",
+      "explanation": "Thevenin's theorem represents a linear two-terminal network as a single voltage source V_th in series with resistance R_th."
+    },
+    {
+      "id": 30,
+      "type": "concept",
+      "question": "If one branch of a parallel circuit is short-circuited.",
+      "options": {
+        "A": "the fuse in the main line will blow.",
+        "B": "the voltage across the short-circuited branch will measure the full value of applied voltage.",
+        "C": "all the remaining branches are effectively short-circuited as well.",
+        "D": "Both A and C."
+      },
+      "answer": "D",
+      "explanation": "A direct short across one parallel branch places a low-resistance short across the supply/parallel branches and draws heavy current that blows the main fuse."
+    },
+    {
+      "id": 31,
+      "type": "solving",
+      "question": "Twelve 1 Ω resistance are used as edges to form a cube. What is the resistance between two diagonally opposite corners of the cube?",
+      "options": {
+        "A": "5/6 Ω",
+        "B": "6/5 Ω",
+        "C": "1 Ω",
+        "D": "3/2 Ω"
+      },
+      "answer": "A",
+      "explanation": "By symmetry across opposite cube corners, current splits 3 ways (I/3), then 6 ways (I/6), then 3 ways (I/3), giving R_eq = (5/6) × 1 Ω = 5/6 Ω."
+    },
+    {
+      "id": 32,
+      "type": "concept",
+      "question": "The polarity of a resistor's voltage drop is determined by",
+      "options": {
+        "A": "the direction of current through the resistor.",
+        "B": "how large the resistance is.",
+        "C": "how close the resistor is to the voltage source.",
+        "D": "how far away the resistor is from the voltage source"
+      },
+      "answer": "A",
+      "explanation": "Conventional current enters a passive resistor at its positive (+) terminal and leaves at its negative (-) terminal."
+    },
+    {
+      "id": 33,
+      "type": "solving",
+      "question": "The electric energy required to raise the temperature of a given amount of water is 1000 kWh. If heat losses are 25%, the total heating energy required is ____ kWh.",
+      "options": {
+        "A": "1500",
+        "B": "1333",
+        "C": "1250",
+        "D": "1000"
+      },
+      "answer": "B",
+      "explanation": "With 25% of input energy lost, useful output is 0.75 W_in = 1000 kWh, so W_in = 1000 / 0.75 = 1333.33 kWh ≈ 1333 kWh."
+    },
+    {
+      "id": 34,
+      "type": "solving",
+      "question": "The resistance of a 5 m length of wire is 600 Ω. Determine the resistance of an 8 m length of the same wire.",
+      "options": {
+        "A": "960 Ω",
+        "B": "906 Ω",
+        "C": "690 Ω",
+        "D": "609 Ω"
+      },
+      "answer": "A",
+      "explanation": "Resistance of uniform wire is directly proportional to length: R_8 = 600 Ω × (8 m / 5 m) = 960 Ω."
+    },
+    {
+      "id": 35,
+      "type": "concept",
+      "question": "What is expected when two 20 kΩ, 1 watt resistor in parallel are used instead of one 10 kΩ, 1 watt?",
+      "options": {
+        "A": "Provides higher current",
+        "B": "Provides less power",
+        "C": "Provides more power",
+        "D": "Provides wider tolerance"
+      },
+      "answer": "C",
+      "explanation": "Parallel combination of two 20 kΩ resistors gives 10 kΩ equivalent resistance while doubling total power dissipation capacity from 1 W to 2 W."
+    },
+    {
+      "id": 36,
+      "type": "solving",
+      "question": "Twelve identical wires of resistance 6 ohms each are arranged to form the edge of a cube. A current of 40 mA is led into the cube at one corner and out at the other diagonally opposite corner. Calculate the potential difference developed between these corners.",
+      "options": {
+        "A": "0.20 V",
+        "B": "0.22 V",
+        "C": "0.28 V",
+        "D": "0.24 V"
+      },
+      "answer": "A",
+      "explanation": "Equivalent resistance between opposite cube corners is R_eq = (5/6) × 6 Ω = 5 Ω; V = I × R_eq = 40 mA × 5 Ω = 0.20 V."
+    },
+    {
+      "id": 37,
+      "type": "concept",
+      "question": "The superposition theorem is used when the circuit contains",
+      "options": {
+        "A": "reactive elements",
+        "B": "active elements",
+        "C": "number of voltage sources",
+        "D": "single voltage source"
+      },
+      "answer": "C",
+      "explanation": "Superposition applies to linear circuits with multiple independent sources (such as multiple voltage/current sources)."
+    },
+    {
+      "id": 38,
+      "type": "concept",
+      "question": "In a normally operating parallel circuit, the individual branch currents are",
+      "options": {
+        "A": "independent of each other.",
+        "B": "not affected by the value of the applied voltage.",
+        "C": "larger than the total current, I_T.",
+        "D": "None of the above."
+      },
+      "answer": "A",
+      "explanation": "Across an ideal parallel bus, each branch current I_k = V / R_k depends only on the bus voltage and that branch's resistance."
+    },
+    {
+      "id": 39,
+      "type": "concept",
+      "question": "What is a closed path made of several branches of the network called?",
+      "options": {
+        "A": "Junction",
+        "B": "Terminal",
+        "C": "Node",
+        "D": "Loop"
+      },
+      "answer": "D",
+      "explanation": "A loop is any closed path through circuit branches starting and ending at the same node without revisiting intermediate nodes."
+    },
+    {
+      "id": 40,
+      "type": "concept",
+      "question": "What is expected when two 20 kΩ, 1 watt resistor in parallel are used instead of one 10kΩ, 1 watt?",
+      "options": {
+        "A": "Provides higher current",
+        "B": "Provides less power",
+        "C": "Provides more power",
+        "D": "Provides wider tolerance"
+      },
+      "answer": "C",
+      "explanation": "Two 1 W resistors in parallel provide up to 2 W total power rating instead of 1 W for a single 10 kΩ resistor."
+    },
+    {
+      "id": 41,
+      "type": "concept",
+      "question": "If one branch of a parallel circuit becomes open,",
+      "options": {
+        "A": "all remaining branch currents increase.",
+        "B": "the voltage across the open branch will be 0 V.",
+        "C": "the remaining branch currents do not change in value.",
+        "D": "the equivalent resistance of the circuit decreases."
+      },
+      "answer": "C",
+      "explanation": "Opening one parallel branch removes that branch current while leaving voltage and currents in the other parallel branches unchanged."
+    },
+    {
+      "id": 42,
+      "type": "concept",
+      "question": "In a parallel circuit, the individual branch currents are",
+      "options": {
+        "A": "not related to the branch resistance values",
+        "B": "directly proportional to the branch resistance values",
+        "C": "inversely proportional to the branch resistance values.",
+        "D": "None of the above"
+      },
+      "answer": "C",
+      "explanation": "For equal voltage V across parallel branches, I_k = V / R_k is inversely proportional to branch resistance R_k."
+    },
+    {
+      "id": 43,
+      "type": "concept",
+      "question": "In any network made up of linear resistances and containing more than one source of e.m.f., the resultant current flowing in any branch is the algebraic sum of the currents that would flow in that branch if each source was considered separately. What is this theorem?",
+      "options": {
+        "A": "Thevenin's theorem",
+        "B": "Norton's theorem",
+        "C": "Superposition theorem",
+        "D": "Millman's theorem"
+      },
+      "answer": "C",
+      "explanation": "This statement defines the superposition theorem for linear multi-source networks."
+    },
+    {
+      "id": 44,
+      "type": "solving",
+      "question": "Two resistors of 4 ohms and 6 ohms are connected in parallel. If the total current is 30 amperes, find the current through each.",
+      "options": {
+        "A": "17 A and 13 A",
+        "B": "18 A and 12A",
+        "C": "20 A and 30 A",
+        "D": "16 A and 14 A"
+      },
+      "answer": "B",
+      "explanation": "By current division: I_4Ω = 30 × [6 / (4 + 6)] = 18 A and I_6Ω = 30 × [4 / (4 + 6)] = 12 A."
+    },
+    {
+      "id": 45,
+      "type": "concept",
+      "question": "If an emf in circuit A produces a current in circuit B, then the same emf in circuit B produces the same current in circuit A. This theorem is known as",
+      "options": {
+        "A": "Maximum power transfer theorem",
+        "B": "Millman's theorem",
+        "C": "Reciprocity theorem",
+        "D": "Norton's theorem"
+      },
+      "answer": "C",
+      "explanation": "The reciprocity theorem describes symmetry between source location and branch response in linear passive networks."
+    },
+    {
+      "id": 46,
+      "type": "concept",
+      "question": "A 100-Ω resistor, R1, and a 300-Ω resistor, R2, are in parallel across a dc voltage source. Which resistor dissipates more power?",
+      "options": {
+        "A": "The 300-Ω resistor.",
+        "B": "Both resistors dissipate the same amount of power.",
+        "C": "The 100-Ω resistor.",
+        "D": "It cannot be determined."
+      },
+      "answer": "C",
+      "explanation": "With equal voltage V across both parallel resistors, P = V² / R is larger for the smaller resistance (100 Ω > 300 Ω)."
+    },
+    {
+      "id": 47,
+      "type": "concept",
+      "question": "The power transferred from a supply source to a load is at its maximum when the resistance of the load is ____ the internal resistance of the source.",
+      "options": {
+        "A": "lower than",
+        "B": "greater than",
+        "C": "equal to",
+        "D": "one-half of the"
+      },
+      "answer": "C",
+      "explanation": "By the maximum power transfer theorem for a resistive source, load power is maximized when R_L = R_s."
+    },
+    {
+      "id": 48,
+      "type": "solving",
+      "question": "What if you have a 12-strand conductor and each strand has a radius (one-half the diameter) of 2/10 inch, what is the square mil area of the conductor?",
+      "options": {
+        "A": "1507965 sq. mil",
+        "B": "1705965 sq. mil",
+        "C": "1607955 sq. mil",
+        "D": "1907565 sq. mil"
+      },
+      "answer": "A",
+      "explanation": "Radius r = 0.2 in = 200 mil; total area of 12 strands A = 12 × π × (200)² ≈ 1,507,964.5 sq. mil ≈ 1,507,965 sq. mil."
+    },
+    {
+      "id": 49,
+      "type": "concept",
+      "question": "A 5-Ω and 10-Ω resistor are connected in series across a dc voltage source. Which resistor will dissipate more power?",
+      "options": {
+        "A": "the 5-Ω resistor.",
+        "B": "the 10-Ω resistor.",
+        "C": "It depends on how much the current is.",
+        "D": "They will both dissipate the same amount or power."
+      },
+      "answer": "B",
+      "explanation": "In series, current I is identical through both resistors, so P = I² R is greater for the larger resistance (10 Ω > 5 Ω)."
+    },
+    {
+      "id": 50,
+      "type": "concept",
+      "question": "The first step in Thevenin's theorem is to:",
+      "options": {
+        "A": "determine the short-circuit current",
+        "B": "open the load under test",
+        "C": "short the load under test",
+        "D": "determine the open-circuit current"
+      },
+      "answer": "B",
+      "explanation": "To find Thevenin voltage V_th and equivalent resistance R_th across the load terminals, remove/open the load under test first."
+    }
+  ]
+}

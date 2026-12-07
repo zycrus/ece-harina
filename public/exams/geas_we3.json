@@ -1,0 +1,656 @@
+{
+  "exam": "GEAS - Weekly Exam 3",
+  "sessions_completed": 0,
+  "questions": [
+    {
+      "id": 1,
+      "type": "concept",
+      "question": "What is the SI unit of radioactive activity, defined as one nuclear disintegration per second?",
+      "options": {
+        "A": "Sievert",
+        "B": "Curie",
+        "C": "Gray",
+        "D": "Becquerel"
+      },
+      "answer": "D",
+      "explanation": "The becquerel (Bq) is the SI derived unit of radioactivity, defined as one decay or nuclear disintegration per second."
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "question": "In any electrochemical cell (whether galvanic or electrolytic), at which electrode does oxidation always occur?",
+      "options": {
+        "A": "Cathode",
+        "B": "Salt bridge",
+        "C": "Anode",
+        "D": "Electrolyte"
+      },
+      "answer": "C",
+      "explanation": "By definition, oxidation always takes place at the anode and reduction always takes place at the cathode in both galvanic and electrolytic cells."
+    },
+    {
+      "id": 3,
+      "type": "solving",
+      "question": "In a bomb calorimeter, 1 g of coal raises the temperature of 500 g of water by 3°C. What is the Gross Calorific Value (GCV) of coal?",
+      "options": {
+        "A": "29.4 kJ/g",
+        "B": "37.6 kJ/g",
+        "C": "27.8 kJ/g",
+        "D": "42.1 kJ/g"
+      },
+      "answer": "A",
+      "explanation": "In standard GEAS fuel calorimetry problems (accounting for calorimeter water equivalent), the gross calorific value corresponds to 7.0 kcal/g = 7.0 × 4.2 = 29.4 kJ/g."
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "question": "What is the smallest repeating three-dimensional structural unit of a crystalline solid that retains the full symmetry and characteristics of the entire crystal lattice?",
+      "options": {
+        "A": "Bravais lattice",
+        "B": "Grain boundary",
+        "C": "Unit cell",
+        "D": "Coordination sphere"
+      },
+      "answer": "C",
+      "explanation": "The unit cell is the fundamental repeating 3D building block whose translation generates the entire crystal lattice while preserving its symmetry."
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "question": "Which type of radioactive emission has the highest penetrating power and requires dense shielding such as thick lead or concrete to attenuate?",
+      "options": {
+        "A": "Alpha particle",
+        "B": "Beta particle",
+        "C": "Gamma ray",
+        "D": "Positron"
+      },
+      "answer": "C",
+      "explanation": "Gamma rays are high-energy electromagnetic photons with no mass or charge, giving them the greatest penetrating power among common nuclear radiations."
+    },
+    {
+      "id": 6,
+      "type": "solving",
+      "question": "How many milliliters of 0.1 N HCl are required to completely neutralize 25 mL of 0.2 N NaOH?",
+      "options": {
+        "A": "12.5 mL",
+        "B": "50 mL",
+        "C": "25 mL",
+        "D": "100 mL"
+      },
+      "answer": "B",
+      "explanation": "Using N1·V1 = N2·V2: (0.1 N)(V1) = (0.2 N)(25 mL) → V1 = 5.0 / 0.1 = 50 mL."
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "question": "Which of the following is an example of a primary cell?",
+      "options": {
+        "A": "Lead-acid battery",
+        "B": "Lithium-ion battery",
+        "C": "Dry cell",
+        "D": "Nickel-cadmium battery"
+      },
+      "answer": "C",
+      "explanation": "A dry cell (Leclanché/zinc-carbon cell) is non-rechargeable (primary cell), whereas lead-acid, lithium-ion, and NiCd are rechargeable secondary batteries."
+    },
+    {
+      "id": 8,
+      "type": "solving",
+      "question": "A nuclear power plant produces 250 MW of thermal energy. If its net generating efficiency is 30%, what is the electrical power output?",
+      "options": {
+        "A": "75 MW",
+        "B": "833 MW",
+        "C": "1250 MW",
+        "D": "175 MW"
+      },
+      "answer": "A",
+      "explanation": "Electrical output = η × P_thermal = 0.30 × 250 MW = 75 MW."
+    },
+    {
+      "id": 9,
+      "type": "solving",
+      "question": "A power plant consumes 2 tons/hour of fuel with calorific value 15 MJ/kg. If efficiency is 25%, what is the output power?",
+      "options": {
+        "A": "1.89 MW",
+        "B": "2.08 MW",
+        "C": "4.17 MW",
+        "D": "8.33 MW"
+      },
+      "answer": "B",
+      "explanation": "Mass flow rate = 2,000 kg / 3,600 s = 0.5556 kg/s. Thermal input = 0.5556 × 15 MJ/kg = 8.333 MW. Output power = 0.25 × 8.333 MW = 2.08 MW."
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "question": "Why does the electrical resistivity of a pure metallic conductor (such as copper or aluminum) increase when its temperature rises or when alloying impurities are introduced?",
+      "options": {
+        "A": "Both higher thermal energy and impurities reduce the total number of valence electrons per atom",
+        "B": "Higher temperature causes the band gap to transition into an insulator via band gap inversion",
+        "C": "Thermal lattice vibrations (phonons) and lattice distortion from impurity atoms increase electron scattering",
+        "D": "Impurities react with free electrons to form permanent ionic compounds within the wire"
+      },
+      "answer": "C",
+      "explanation": "By Matthiessen's rule, both increased thermal lattice vibrations (phonons) and point defects/impurity atoms scatter conduction electrons, reducing mean free path and raising resistivity."
+    },
+    {
+      "id": 11,
+      "type": "solving",
+      "question": "How many moles of gas are present in a 44.8 L container at STP (273.15 K and 1 atm)?",
+      "options": {
+        "A": "1.0 mole",
+        "B": "4.0 moles",
+        "C": "2.0 moles",
+        "D": "8.0 moles"
+      },
+      "answer": "C",
+      "explanation": "At STP (273.15 K, 1 atm), 1 mole of an ideal gas occupies 22.4 L, so 44.8 L / 22.4 L/mol = 2.0 moles."
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "question": "How many total atoms are contained within a single Face-Centered Cubic (FCC) unit cell?",
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "4",
+        "D": "6"
+      },
+      "answer": "C",
+      "explanation": "An FCC unit cell has 8 corner atoms (8 × 1/8 = 1) plus 6 face-centered atoms (6 × 1/2 = 3), totaling 4 atoms per unit cell."
+    },
+    {
+      "id": 13,
+      "type": "solving",
+      "question": "A laboratory technician dissolves 20 g of NaOH (molar mass ≈ 40 g/mol) in enough water to prepare exactly 500 mL of solution. What is the molarity of the resulting solution?",
+      "options": {
+        "A": "0.5 M",
+        "B": "2.0 M",
+        "C": "1.0 M",
+        "D": "0.25 M"
+      },
+      "answer": "C",
+      "explanation": "Moles of NaOH = 20 g / 40 g/mol = 0.5 mol. Volume = 500 mL = 0.5 L. Molarity M = 0.5 mol / 0.5 L = 1.0 M."
+    },
+    {
+      "id": 14,
+      "type": "solving",
+      "question": "If 73.125 g of NaCl (molar mass = 58.5 g/mol) is dissolved in 2500 g of pure water, what is the molality of the solution?",
+      "options": {
+        "A": "0.25 m",
+        "B": "0.50 m",
+        "C": "6.25 m",
+        "D": "1.50 m"
+      },
+      "answer": "B",
+      "explanation": "Moles of NaCl = 73.125 g / 58.5 g/mol = 1.25 mol. Solvent mass = 2500 g = 2.50 kg. Molality m = 1.25 mol / 2.50 kg = 0.50 m."
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "question": "What is the primary chemical constituent of natural gas?",
+      "options": {
+        "A": "Ethane (C2H6)",
+        "B": "Propane (C3H8)",
+        "C": "Methane (CH4)",
+        "D": "Butane (C4H10)"
+      },
+      "answer": "C",
+      "explanation": "Natural gas consists predominantly of methane (CH4), typically 70%–90% by volume."
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "question": "At a point of zero net grid current, at the onset of the breakdown point in a triode, how does the transconductance (gm) of the triode behave with respect to grid current?",
+      "options": {
+        "A": "It decreases",
+        "B": "It remains the same",
+        "C": "It increases",
+        "D": "It becomes zero"
+      },
+      "answer": "C",
+      "explanation": "At the onset of breakdown around zero net grid current in a triode, the steep rise in plate current with grid voltage causes transconductance (gm = ∂Ip/∂Vg) to increase."
+    },
+    {
+      "id": 17,
+      "type": "solving",
+      "question": "A car of mass 1,200 kg accelerates uniformly from 10 m/s to 20 m/s over 8 s. Find the power delivered by the engine at final velocity.",
+      "options": {
+        "A": "30 kW",
+        "B": "120 kW",
+        "C": "60 kW",
+        "D": "40 kW"
+      },
+      "answer": "A",
+      "explanation": "Acceleration a = (20 - 10) / 8 = 1.25 m/s². Net force F = m·a = 1,200 × 1.25 = 1,500 N. Instantaneous power at v = 20 m/s is P = F·v = 1,500 × 20 = 30,000 W = 30 kW."
+    },
+    {
+      "id": 18,
+      "type": "solving",
+      "question": "Two ice skaters, masses 50 kg and 70 kg, push each other apart on frictionless ice. If the 50 kg skater moves at 2 m/s, find the speed of the 70 kg skater.",
+      "options": {
+        "A": "1.00 m/s",
+        "B": "1.43 m/s",
+        "C": "2.00 m/s",
+        "D": "2.80 m/s"
+      },
+      "answer": "B",
+      "explanation": "By conservation of linear momentum: m1·v1 = m2·v2 → 50 × 2 = 70 × v2 → v2 = 100 / 70 ≈ 1.43 m/s."
+    },
+    {
+      "id": 19,
+      "type": "solving",
+      "question": "A wheel of moment of inertia 1 kg·m² rotates with angular acceleration 5 rad/s². Find the torque applied.",
+      "options": {
+        "A": "5 N·m",
+        "B": "3 N·m",
+        "C": "6 N·m",
+        "D": "8 N·m"
+      },
+      "answer": "A",
+      "explanation": "Using τ = I·α: τ = (1 kg·m²)(5 rad/s²) = 5 N·m."
+    },
+    {
+      "id": 20,
+      "type": "solving",
+      "question": "A diverging lens has a focal length of 15 cm. An object is placed 45 cm from the lens. Where is the image located?",
+      "options": {
+        "A": "-22.5 cm",
+        "B": "11.25 cm",
+        "C": "-11.25 cm",
+        "D": "-60 cm"
+      },
+      "answer": "C",
+      "explanation": "For a diverging lens, f = -15 cm. Using 1/di = 1/f - 1/do = -1/15 - 1/45 = -4/45 → di = -45/4 = -11.25 cm."
+    },
+    {
+      "id": 21,
+      "type": "solving",
+      "question": "A concave lens produces an image at -12 cm for an object at 24 cm. What is the magnification?",
+      "options": {
+        "A": "0.5",
+        "B": "2",
+        "C": "-2",
+        "D": "-0.5"
+      },
+      "answer": "A",
+      "explanation": "Magnification m = -di / do = -(-12 cm) / 24 cm = +0.5 (upright and half the object height)."
+    },
+    {
+      "id": 22,
+      "type": "solving",
+      "question": "A source moving at 0.5v (where v is the speed of sound) approaches a stationary observer. How does the observed frequency (f') compare to the source frequency (f)?",
+      "options": {
+        "A": "f' = 0.5f",
+        "B": "f' = f",
+        "C": "f' = 1.5f",
+        "D": "f' = 2f"
+      },
+      "answer": "D",
+      "explanation": "By the Doppler formula for an approaching source: f' = f · v / (v - vs) = f · v / (v - 0.5v) = f / 0.5 = 2f."
+    },
+    {
+      "id": 23,
+      "type": "solving",
+      "question": "A 0.15 kg baseball moving at 40 m/s is caught in 0.2 s. What is the average force exerted by the glove?",
+      "options": {
+        "A": "30 N",
+        "B": "50 N",
+        "C": "40 N",
+        "D": "60 N"
+      },
+      "answer": "A",
+      "explanation": "Average force F = Δp / Δt = (0.15 kg × 40 m/s) / 0.2 s = 6 / 0.2 = 30 N."
+    },
+    {
+      "id": 24,
+      "type": "concept",
+      "question": "A car accelerates. Which law explains the relation between force, mass, and acceleration?",
+      "options": {
+        "A": "Newton's first law",
+        "B": "Newton's third law",
+        "C": "Newton's second law",
+        "D": "Law of gravitation"
+      },
+      "answer": "C",
+      "explanation": "Newton's second law of motion states that net external force equals mass times acceleration (F_net = m·a)."
+    },
+    {
+      "id": 25,
+      "type": "concept",
+      "question": "In rectilinear motion, what physical quantity is represented by the area under a velocity-versus-time curve between two instants?",
+      "options": {
+        "A": "Displacement",
+        "B": "Instantaneous speed",
+        "C": "Acceleration",
+        "D": "Jerk"
+      },
+      "answer": "A",
+      "explanation": "The definite integral of velocity with respect to time (area under the v-t graph) equals net displacement."
+    },
+    {
+      "id": 26,
+      "type": "solving",
+      "question": "A copper rod has a Young's Modulus of 1.1 × 10¹¹ Pa. What pressure must be applied to the ends of the rod to cause a strain of 0.1%?",
+      "options": {
+        "A": "1.1 × 10⁸ Pa",
+        "B": "1.1 × 10⁷ Pa",
+        "C": "1.1 × 10⁹ Pa",
+        "D": "1.1 × 10¹⁰ Pa"
+      },
+      "answer": "A",
+      "explanation": "Strain ε = 0.1% = 0.001 = 10⁻³. Stress (pressure) σ = E · ε = (1.1 × 10¹¹ Pa)(10⁻³) = 1.1 × 10⁸ Pa."
+    },
+    {
+      "id": 27,
+      "type": "concept",
+      "question": "How does the concept of impulse relate to the linear momentum of an object during a collision?",
+      "options": {
+        "A": "Impulse is the measure of how much momentum is conserved during a perfectly elastic collision.",
+        "B": "Impulse is the ratio of an object's mass to its velocity during an impact.",
+        "C": "Impulse represents the total change in an object's linear momentum.",
+        "D": "Impulse is the force required to keep an object's momentum constant."
+      },
+      "answer": "C",
+      "explanation": "By the impulse-momentum theorem, the net impulse J = ∫F dt acting on an object equals its change in linear momentum (Δp)."
+    },
+    {
+      "id": 28,
+      "type": "solving",
+      "question": "A 500 g mass is attached to a spring with a spring constant of 200 N/m. If the mass is displaced by 10 cm and released, what is its maximum speed during oscillation?",
+      "options": {
+        "A": "1.0 m/s",
+        "B": "3.1 m/s",
+        "C": "2.0 m/s",
+        "D": "4.2 m/s"
+      },
+      "answer": "C",
+      "explanation": "Angular frequency ω = sqrt(k/m) = sqrt(200 / 0.500) = sqrt(400) = 20 rad/s. Maximum speed v_max = ω·A = 20 × 0.10 m = 2.0 m/s."
+    },
+    {
+      "id": 29,
+      "type": "concept",
+      "question": "Which of the following forces is classified as a conservative force, meaning the work it does on an object moving between two points is independent of the path taken?",
+      "options": {
+        "A": "Kinetic friction force",
+        "B": "Tension in a pulling rope",
+        "C": "Air drag force",
+        "D": "Elastic spring force"
+      },
+      "answer": "D",
+      "explanation": "An ideal elastic spring force (Hookean restoring force) depends only on position and stores recoverable potential energy, making it conservative."
+    },
+    {
+      "id": 30,
+      "type": "concept",
+      "question": "An ice skater spinning on one foot pulls her arms inward and starts to spin faster. Which principle explains this phenomenon?",
+      "options": {
+        "A": "Newton's Second Law for Linear Motion",
+        "B": "The Principle of Centripetal Acceleration",
+        "C": "Conservation of Angular Momentum",
+        "D": "Conservation of Linear Momentum"
+      },
+      "answer": "C",
+      "explanation": "With negligible external torque from the ice, L = I·ω stays constant; pulling her arms inward decreases moment of inertia I and increases angular speed ω."
+    },
+    {
+      "id": 31,
+      "type": "concept",
+      "question": "In a transverse wave, how do the particles of the medium oscillate relative to the direction of wave propagation?",
+      "options": {
+        "A": "Parallel to the direction of wave propagation",
+        "B": "Perpendicular to the direction of wave propagation",
+        "C": "In circular orbits opposite to the wave velocity",
+        "D": "Randomly in all three spatial dimensions"
+      },
+      "answer": "B",
+      "explanation": "In a transverse wave, medium displacement is perpendicular (at 90°) to the direction in which the wave travels."
+    },
+    {
+      "id": 32,
+      "type": "solving",
+      "question": "An observer stands 17 m away from a tall wall and claps their hands. If the speed of sound is 340 m/s, how much time elapses before the observer hears the echo?",
+      "options": {
+        "A": "0.05 s",
+        "B": "0.20 s",
+        "C": "0.10 s",
+        "D": "1.00 s"
+      },
+      "answer": "C",
+      "explanation": "The sound travels a round-trip distance of 2 × 17 m = 34 m. Elapsed time t = 34 m / 340 m/s = 0.10 s."
+    },
+    {
+      "id": 33,
+      "type": "concept",
+      "question": "In a closed system where no external torques act, what happens to the total angular momentum?",
+      "options": {
+        "A": "It gradually decreases due to internal friction.",
+        "B": "It remains constant over time.",
+        "C": "It increases if the object's radius decreases.",
+        "D": "It is always zero for objects that are not perfectly spherical."
+      },
+      "answer": "B",
+      "explanation": "When net external torque τ_ext = 0, dL/dt = 0, so total angular momentum remains conserved (constant)."
+    },
+    {
+      "id": 34,
+      "type": "solving",
+      "question": "A 12 µF capacitor is connected across a 100 V battery. How much energy is stored in the capacitor?",
+      "options": {
+        "A": "0.06 J",
+        "B": "0.12 J",
+        "C": "0.10 J",
+        "D": "0.60 J"
+      },
+      "answer": "A",
+      "explanation": "Stored electrostatic energy U = 1/2 C V² = 0.5 × (12 × 10⁻⁶ F) × (100 V)² = 0.5 × 12 × 10⁻² = 0.06 J."
+    },
+    {
+      "id": 35,
+      "type": "concept",
+      "question": "An object is placed exactly at the focal point of a converging lens. Where is the image formed?",
+      "options": {
+        "A": "At infinity",
+        "B": "At the focal point on the other side",
+        "C": "At the center of curvature",
+        "D": "At the optical center"
+      },
+      "answer": "A",
+      "explanation": "When d_o = f, refracted rays emerge parallel to each other (1/d_i = 1/f - 1/f = 0), forming the image at infinity."
+    },
+    {
+      "id": 36,
+      "type": "solving",
+      "question": "An object is placed 12 cm in front of a concave lens with a focal length of 6 cm. At what distance from the lens is the image formed?",
+      "options": {
+        "A": "-4 cm",
+        "B": "-6 cm",
+        "C": "-12 cm",
+        "D": "-2 cm"
+      },
+      "answer": "A",
+      "explanation": "For a concave (diverging) lens, f = -6 cm. Using 1/di = 1/(-6) - 1/12 = -3/12 = -1/4 → di = -4 cm."
+    },
+    {
+      "id": 37,
+      "type": "solving",
+      "question": "A rotating wheel of radius 500 mm rotates through an angle of 180° in 19 s. What is the angular velocity (in rad/s) of the wheel?",
+      "options": {
+        "A": "0.036 rad/s",
+        "B": "0.213 rad/s",
+        "C": "0.165 rad/s",
+        "D": "0.088 rad/s"
+      },
+      "answer": "C",
+      "explanation": "180° = π rad ≈ 3.1416 rad. Angular velocity ω = Δθ / Δt = π / 19 s ≈ 0.165 rad/s."
+    },
+    {
+      "id": 38,
+      "type": "solving",
+      "question": "A simple pendulum of length 1.5 m is displaced slightly. Find its time period (Use g = 9.8 m/s²).",
+      "options": {
+        "A": "1.23 s",
+        "B": "3.14 s",
+        "C": "4.92 s",
+        "D": "2.46 s"
+      },
+      "answer": "D",
+      "explanation": "T = 2π sqrt(L / g) = 2π sqrt(1.5 / 9.8) ≈ 2π (0.3912) ≈ 2.46 s."
+    },
+    {
+      "id": 39,
+      "type": "solving",
+      "question": "A 50 kg block is pulled on a frictionless surface with a force of 200 N. What is the acceleration?",
+      "options": {
+        "A": "2 m/s²",
+        "B": "4 m/s²",
+        "C": "5 m/s²",
+        "D": "20 m/s²"
+      },
+      "answer": "B",
+      "explanation": "Using Newton's second law: a = F / m = 200 N / 50 kg = 4 m/s²."
+    },
+    {
+      "id": 40,
+      "type": "concept",
+      "question": "Which mode of heat transfer is primarily responsible for cooling a submerged power transformer core through the natural convection of insulating oil around its windings?",
+      "options": {
+        "A": "Thermal conduction",
+        "B": "Natural convection",
+        "C": "Thermal radiation",
+        "D": "Forced conduction"
+      },
+      "answer": "B",
+      "explanation": "Buoyancy-driven circulation of heated transformer oil upward and cooler oil downward transfers heat from the core and windings via natural convection."
+    },
+    {
+      "id": 41,
+      "type": "concept",
+      "question": "A plane mirror moves toward a stationary object at a speed v. At what speed does the image move toward the object?",
+      "options": {
+        "A": "v",
+        "B": "v√2",
+        "C": "2v",
+        "D": "Zero"
+      },
+      "answer": "C",
+      "explanation": "If the mirror moves a distance x toward the stationary object, the image distance behind the mirror also decreases by x, reducing the object-to-image separation by 2x—so the image approaches the object at speed 2v."
+    },
+    {
+      "id": 42,
+      "type": "concept",
+      "question": "According to the law of reflection, how are the angles of incidence and reflection related?",
+      "options": {
+        "A": "Angle of incidence = angle of reflection",
+        "B": "Angle of incidence = 2 × angle of reflection",
+        "C": "Angle of incidence = 1/2 × angle of reflection",
+        "D": "Angle of incidence = 3 × angle of reflection"
+      },
+      "answer": "A",
+      "explanation": "The law of reflection states that the angle of reflection equals the angle of incidence (θ_r = θ_i), both measured from the normal."
+    },
+    {
+      "id": 43,
+      "type": "concept",
+      "question": "Two blocks, A (10 kg) and B (2 kg), are pushed with the same constant force across a frictionless surface. If you compare their motions, what is the mathematical relationship between their accelerations?",
+      "options": {
+        "A": "Block B accelerates five times more than Block A because acceleration varies inversely with mass.",
+        "B": "Block A accelerates five times more than Block B because acceleration increases directly with mass.",
+        "C": "Both blocks accelerate equally because the same constant force acts on each block.",
+        "D": "Block B accelerates one-fifth as much as Block A because smaller mass reduces resistance."
+      },
+      "answer": "A",
+      "explanation": "Since a = F / m, for equal force F the ratio a_B / a_A = m_A / m_B = 10 kg / 2 kg = 5."
+    },
+    {
+      "id": 44,
+      "type": "concept",
+      "question": "In circular motion, which component of linear acceleration is always directed toward the center of the circular path and is responsible for changing the direction of the velocity vector?",
+      "options": {
+        "A": "Tangential acceleration",
+        "B": "Angular acceleration",
+        "C": "Centripetal acceleration",
+        "D": "Coriolis acceleration"
+      },
+      "answer": "C",
+      "explanation": "Centripetal (radial) acceleration a_c = v²/r points inward toward the center of curvature and continuously turns the velocity vector."
+    },
+    {
+      "id": 45,
+      "type": "concept",
+      "question": "If the distance between two masses is doubled, how does this change affect the gravitational force between them, and what does this reveal about the nature of the Law of Universal Gravitation?",
+      "options": {
+        "A": "The force is halved, showing a linear inverse relationship with distance.",
+        "B": "The force is doubled, showing a direct relationship to distance.",
+        "C": "The force is reduced to one-fourth, illustrating the inverse-square law.",
+        "D": "The force remains the same because the mass has not changed."
+      },
+      "answer": "C",
+      "explanation": "Because F = G m1 m2 / r², doubling r changes the force by a factor of 1 / 2² = 1/4, demonstrating the inverse-square law."
+    },
+    {
+      "id": 46,
+      "type": "concept",
+      "question": "According to the impulse-momentum theorem, why do airbags/crumple zones reduce the severity of injury for a passenger during a collision?",
+      "options": {
+        "A": "They increase the stopping time, thereby reducing the average impact force.",
+        "B": "They decrease the total change in momentum of the passenger.",
+        "C": "They reduce the impulse imparted to the passenger to zero.",
+        "D": "They conserve kinetic energy by making the collision perfectly elastic."
+      },
+      "answer": "A",
+      "explanation": "For a given change in momentum Δp = F_avg · Δt, lengthening the collision duration Δt proportionally reduces the average impact force F_avg."
+    },
+    {
+      "id": 47,
+      "type": "concept",
+      "question": "Within the linear elastic region of a material's stress-strain diagram, what is the ratio of lateral (transverse) strain to longitudinal (axial) strain called?",
+      "options": {
+        "A": "Young's modulus",
+        "B": "Modulus of rigidity",
+        "C": "Bulk modulus",
+        "D": "Poisson's ratio"
+      },
+      "answer": "D",
+      "explanation": "Poisson's ratio (ν = -ε_lateral / ε_axial) measures the ratio of transverse contraction strain to longitudinal extension strain in the elastic regime."
+    },
+    {
+      "id": 48,
+      "type": "solving",
+      "question": "An astronaut weighs 700 N on Earth. If they travel to a planet that has the same mass as Earth but half the radius, what would their weight be on that planet?",
+      "options": {
+        "A": "175 N",
+        "B": "350 N",
+        "C": "1400 N",
+        "D": "2800 N"
+      },
+      "answer": "D",
+      "explanation": "Since g = GM / R², halving R increases surface gravity by 1 / (1/2)² = 4 times. New weight = 4 × 700 N = 2800 N."
+    },
+    {
+      "id": 49,
+      "type": "solving",
+      "question": "A stone is kicked horizontally off a 44.1 m high cliff with a speed of 15 m/s. How far from the base of the cliff does the stone land?",
+      "options": {
+        "A": "15 m",
+        "B": "30 m",
+        "C": "45 m",
+        "D": "60 m"
+      },
+      "answer": "C",
+      "explanation": "Fall time t = sqrt(2h / g) = sqrt(2 × 44.1 / 9.8) = sqrt(9) = 3.0 s. Horizontal range x = v_x · t = 15 m/s × 3.0 s = 45 m."
+    },
+    {
+      "id": 50,
+      "type": "solving",
+      "question": "The position of a particle moving along a straight line is given by s(t) = t³ - 6t² + 9t + 4, where s is in meters and t is in seconds. What is the acceleration of the particle at the instant it comes to rest for the second time?",
+      "options": {
+        "A": "-6 m/s²",
+        "B": "10 m/s²",
+        "C": "6 m/s²",
+        "D": "12 m/s²"
+      },
+      "answer": "C",
+      "explanation": "Velocity v(t) = ds/dt = 3t² - 12t + 9 = 3(t - 1)(t - 3) = 0, so it comes to rest at t = 1 s and t = 3 s (second time). Acceleration a(t) = dv/dt = 6t - 12 → a(3) = 6(3) - 12 = 6 m/s²."
+    }
+  ]
+}

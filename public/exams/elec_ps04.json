@@ -1,0 +1,656 @@
+{
+  "exam": "Elec 04-01 to Elec 04-04 AC Circuits",
+  "sessions_completed": 0,
+  "questions": [
+    {
+      "id": 1,
+      "type": "concept",
+      "question": "In a parallel ac circuit with X_L and X_C",
+      "options": {
+        "A": "I_L and I_C are 90° out of phase.",
+        "B": "I_L and I_C in phase.",
+        "C": "I_L and I_C are 180° out of phase.",
+        "D": "X_L and X_C are 90° out of phase."
+      },
+      "answer": "C",
+      "explanation": "In an ideal parallel LC circuit, inductive current I_L lags voltage by 90° and capacitive current I_C leads voltage by 90°, placing I_L and I_C 180° out of phase with each other."
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "question": "What is the term for the out-of-phase power associated with inductors and capacitors?",
+      "options": {
+        "A": "Effective power.",
+        "B": "True power.",
+        "C": "Peak envelope power.",
+        "D": "Reactive power."
+      },
+      "answer": "D",
+      "explanation": "Reactive power (in VAR) represents the out-of-phase energy oscillating between the source and reactive elements (inductors and capacitors)."
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "question": "In an AC circuit, if the voltage and current are in phase, the circuit is",
+      "options": {
+        "A": "resistive",
+        "B": "capacitive",
+        "C": "reactive",
+        "D": "inductive"
+      },
+      "answer": "A",
+      "explanation": "A purely resistive circuit has zero phase shift (0°) between voltage and current."
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "question": "For a capacitor in a sine-wave ac circuit.",
+      "options": {
+        "A": "V_C lags i_C by 90°",
+        "B": "i_C leads V_C by 90°",
+        "C": "i_C and V_C have the same frequency.",
+        "D": "All of the above."
+      },
+      "answer": "D",
+      "explanation": "In a sinusoidal capacitive circuit, current leads voltage by 90° (voltage lags current by 90°) at the same frequency."
+    },
+    {
+      "id": 5,
+      "type": "solving",
+      "question": "Calculate the r.m.s. value of a sinusoidal current of maximum value 20A.",
+      "options": {
+        "A": "7.07 A",
+        "B": "14.14 A",
+        "C": "28.28 A",
+        "D": "26.25 A"
+      },
+      "answer": "B",
+      "explanation": "I_rms = I_max / √2 ≈ 0.707 × 20 A = 14.14 A."
+    },
+    {
+      "id": 6,
+      "type": "solving",
+      "question": "An alternating voltage is given by v = 75 sin (200πt - 0.25) volts. Find the phase angle (in degrees and minutes)",
+      "options": {
+        "A": "14.32 (lagging)",
+        "B": "14.32 (leading)",
+        "C": "31.83 (lagging)",
+        "D": "31.83 (leading)"
+      },
+      "answer": "A",
+      "explanation": "A negative phase term (-0.25 rad) indicates lagging phase: 0.25 rad × (180° / π) ≈ 14.32° lagging."
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "question": "In a parallel RL circuit,",
+      "options": {
+        "A": "I_L lags I_R by 90°.",
+        "B": "I_L leads I_R by 90°.",
+        "C": "I_L and I_R are in phase.",
+        "D": "I_R lags I_L by 90°."
+      },
+      "answer": "A",
+      "explanation": "Both branches share the same voltage, while I_R is in phase with voltage and I_L lags voltage by 90°, so I_L lags I_R by 90°."
+    },
+    {
+      "id": 8,
+      "type": "solving",
+      "question": "Calculate the current taken by a 10 µF capacitor when connected to a 200 V, 100 Hz supply.",
+      "options": {
+        "A": "0.1257 A",
+        "B": "125.7 A",
+        "C": "12.57 A",
+        "D": "1.257 A"
+      },
+      "answer": "D",
+      "explanation": "X_C = 1 / (2π f C) = 1 / (2π × 100 × 10×10⁻⁶) ≈ 159.155 Ω; I = V / X_C = 200 / 159.155 ≈ 1.257 A."
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "question": "What is the power factor (PF) of a purely resistive ac circuit?",
+      "options": {
+        "A": "0.",
+        "B": "1.",
+        "C": "0.707.",
+        "D": "Without values, it cannot be determined."
+      },
+      "answer": "B",
+      "explanation": "For a purely resistive circuit, θ = 0°, so PF = cos(0°) = 1."
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "question": "A resistive and a capacitive load of equal magnitude is connected in series, determine the phase difference between the voltage and the current.",
+      "options": {
+        "A": "current leads the voltage by 45°",
+        "B": "current lags the voltage by 45°",
+        "C": "current leads the voltage by 90°",
+        "D": "current lags the voltage by 90°"
+      },
+      "answer": "A",
+      "explanation": "For R = X_C in series, θ = arctan(-X_C / R) = -45°, meaning current leads voltage by 45°."
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "question": "For an inductor in a sine-wave ac circuit,",
+      "options": {
+        "A": "V_L leads i_L by 90°.",
+        "B": "V_L lags i_L by 90°.",
+        "C": "V_L and i_L are in phase.",
+        "D": "None of the above."
+      },
+      "answer": "A",
+      "explanation": "In a pure inductor under sinusoidal excitation, voltage V_L leads current i_L by 90°."
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "question": "What will happen when the power factor of a circuit is increased?",
+      "options": {
+        "A": "Reactive power increases",
+        "B": "Active power increases",
+        "C": "Both active and reactive powers increases",
+        "D": "Both active and reactive powers decreases"
+      },
+      "answer": "B",
+      "explanation": "For a given apparent power / current and voltage, P = VI cos θ increases as power factor (cos θ) increases."
+    },
+    {
+      "id": 13,
+      "type": "solving",
+      "question": "Calculate the capacitive reactance of a capacitor of 20 µF when connected to an a.c. circuit of frequency 20 Hz",
+      "options": {
+        "A": "397.9 ohms",
+        "B": "379.8 ohms",
+        "C": "399.7 ohms",
+        "D": "378.9 ohms"
+      },
+      "answer": "A",
+      "explanation": "X_C = 1 / (2π f C) = 1 / (2π × 20 × 20×10⁻⁶) ≈ 397.9 Ω."
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "question": "The impedance in the study of electronics is represented by",
+      "options": {
+        "A": "inductance and capacitance",
+        "B": "inductance",
+        "C": "reactance",
+        "D": "capacitance"
+      },
+      "answer": "C",
+      "explanation": "In the answer key for this item, impedance is associated with reactance (Z = R + jX)."
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "question": "In a series RLC circuit,",
+      "options": {
+        "A": "X_L and X_C are 180° out of phase.",
+        "B": "I_L and I_C are 180° out of phase.",
+        "C": "I_L and X_C are 180° out of phase.",
+        "D": "I_L and X_C are in phase."
+      },
+      "answer": "A",
+      "explanation": "In series, X_L (+90°) and -X_C (-90°) oppose each other by 180° (X = X_L - X_C)."
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "question": "A resistive and a capacitive load of equal magnitude is connected in series, determine the phase difference between the voltage and the current.",
+      "options": {
+        "A": "current leads the voltage by 45°",
+        "B": "current lags the voltage by 45°",
+        "C": "current leads the voltage by 90°",
+        "D": "current lags the voltage by 90°"
+      },
+      "answer": "A",
+      "explanation": "With R = X_C in series, impedance angle is -45°, so current leads the voltage by 45°."
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "question": "In a series RC circuit,",
+      "options": {
+        "A": "V_C leads V_R by 90°",
+        "B": "V_C and I are in phase.",
+        "C": "V_C lags V_R by 90°",
+        "D": "Both B and C."
+      },
+      "answer": "C",
+      "explanation": "In a series RC circuit, V_R is in phase with I and V_C lags I by 90°, so V_C lags V_R by 90°."
+    },
+    {
+      "id": 18,
+      "type": "solving",
+      "question": "An e.m.f. of 200 V at a frequency of 2 kHz is applied to a coil of pure inductance 50 mH. Determine the reactance of the coil and the current flowing in the coil.",
+      "options": {
+        "A": "628 Ω; 0.318 A",
+        "B": "628 Ω; 0.328 A",
+        "C": "630 Ω; 0.318 A",
+        "D": "618 Ω; 0.318 A"
+      },
+      "answer": "A",
+      "explanation": "X_L = 2π f L = 2π (2000) (0.05) ≈ 628 Ω; I = V / X_L = 200 / 628 ≈ 0.318 A."
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "question": "If a circuit has an admittance of Y = 0.2 + j0.6, the circuit is",
+      "options": {
+        "A": "purely inductive",
+        "B": "inductive",
+        "C": "capacitive",
+        "D": "reactive"
+      },
+      "answer": "C",
+      "explanation": "Since Y = G + jB has positive susceptance (+j0.6, capacitive susceptance B_C = ωC > 0), the circuit is capacitive."
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "question": "What is the significance of connecting loads in parallel?",
+      "options": {
+        "A": "It makes power consumption less",
+        "B": "It provides greater efficiency",
+        "C": "It increases the safety factor",
+        "D": "It allows independent operations of loads"
+      },
+      "answer": "D",
+      "explanation": "Parallel loads each receive the supply voltage and can operate independently without turning off other loads."
+    },
+    {
+      "id": 21,
+      "type": "concept",
+      "question": "What is the term used to identify an AC voltage that would cause the same heating in a resistor as a corresponding value of DC voltage?",
+      "options": {
+        "A": "Cosine voltage.",
+        "B": "Power factor.",
+        "C": "Root mean square (RMS).",
+        "D": "Average voltage."
+      },
+      "answer": "C",
+      "explanation": "RMS (effective) AC voltage produces the same average heating effect in a pure resistor as an equal DC voltage."
+    },
+    {
+      "id": 22,
+      "type": "concept",
+      "question": "When the frequency of the applied voltage increases in a series RC circuit,",
+      "options": {
+        "A": "the phase angle, θ, becomes more negative.",
+        "B": "Z_T increases.",
+        "C": "Z_T decreases.",
+        "D": "Both A and C."
+      },
+      "answer": "C",
+      "explanation": "As frequency f increases, X_C = 1/(2πfC) decreases, reducing total series impedance Z_T = √(R² + X_C²)."
+    },
+    {
+      "id": 23,
+      "type": "solving",
+      "question": "The voltages across three components in a series circuit when connected across an a.c. supply are: v_1 = 30 sin(300πt - π/6) volts, v_2 = 40 sin(300πt + π/4) volts and v_3 = 50 sin(300πt + π/3) volts. Calculate the supply voltage in sinusoidal form.",
+      "options": {
+        "A": "V_s = 97.39 sin(300πt + 0.620) V",
+        "B": "V_s = 97.93 sin(300πt + 0.620) V",
+        "C": "V_s = 79.39 sin(300πt + 0.620) V",
+        "D": "V_s = 97.39 sin(300πt + 0.602) V"
+      },
+      "answer": "A",
+      "explanation": "Phasor sum: 30∠-30° + 40∠45° + 50∠60° ≈ 79.265 + j56.586 = 97.39∠35.52° (35.52° ≈ 0.620 rad), giving V_s = 97.39 sin(300πt + 0.620) V."
+    },
+    {
+      "id": 24,
+      "type": "concept",
+      "question": "The product of the readings of an AC voltmeter and AC ammeter is called:",
+      "options": {
+        "A": "Apparent power.",
+        "B": "True power.",
+        "C": "Power factor.",
+        "D": "Current power."
+      },
+      "answer": "A",
+      "explanation": "Apparent power S = V_rms × I_rms (measured in volt-amperes, VA) is the product of RMS voltage and RMS current."
+    },
+    {
+      "id": 25,
+      "type": "solving",
+      "question": "A resistor of 150 Ω, a coil with reactance 100 Ω and a capacitor with reactance -200 Ω are connected in series. What is the complex impedance R + jX?",
+      "options": {
+        "A": "150 + j100",
+        "B": "150 - j200",
+        "C": "100 - j200",
+        "D": "150 - j100"
+      },
+      "answer": "D",
+      "explanation": "Net reactance X = 100 Ω - 200 Ω = -100 Ω, so Z = 150 - j100 Ω."
+    },
+    {
+      "id": 26,
+      "type": "concept",
+      "question": "In an ac circuit with only series capacitors,",
+      "options": {
+        "A": "V_T leads I_T by 90°.",
+        "B": "V_T lags I_T by 90°.",
+        "C": "each capacitor voltage drop leads I_T by 90°.",
+        "D": "Both A and C."
+      },
+      "answer": "B",
+      "explanation": "Across capacitive reactance, voltage lags current by 90°, so total voltage V_T lags total current I_T by 90°."
+    },
+    {
+      "id": 27,
+      "type": "concept",
+      "question": "A value of -j5000 represents",
+      "options": {
+        "A": "500 Ω of inductive reactance.",
+        "B": "500 Ω of capacitive reactance.",
+        "C": "500 Ω of resistance.",
+        "D": "500 Ω of conductance."
+      },
+      "answer": "B",
+      "explanation": "A negative imaginary reactance term (-jX_C) denotes capacitive reactance."
+    },
+    {
+      "id": 28,
+      "type": "concept",
+      "question": "Inductive reactance, X_L",
+      "options": {
+        "A": "applies only to non-sinusoidal waveforms or dc.",
+        "B": "applies only to sine waves.",
+        "C": "applies to either sinusoidal or non-sinusoidal waveforms.",
+        "D": "is inversely proportional to frequency."
+      },
+      "answer": "B",
+      "explanation": "Standard reactance X_L = 2πfL is defined for sinusoidal alternating waveforms."
+    },
+    {
+      "id": 29,
+      "type": "concept",
+      "question": "Susceptance, B, is the",
+      "options": {
+        "A": "reciprocal of impedance.",
+        "B": "reciprocal of reactance.",
+        "C": "reciprocal of resistance.",
+        "D": "same as conductance."
+      },
+      "answer": "B",
+      "explanation": "Susceptance B is the imaginary part of admittance Y = G + jB and corresponds to the reciprocal of reactance in pure reactive elements."
+    },
+    {
+      "id": 30,
+      "type": "solving",
+      "question": "What is the total impedance of a series AC circuit having a resistance of 6 ohms, an inductive reactance of 17 ohms, and zero capacitive reactance?",
+      "options": {
+        "A": "6.6 Ω",
+        "B": "18 Ω",
+        "C": "20 Ω",
+        "D": "23 Ω"
+      },
+      "answer": "B",
+      "explanation": "Z = √(R² + X_L²) = √(6² + 17²) = √(36 + 289) = √325 ≈ 18 Ω."
+    },
+    {
+      "id": 31,
+      "type": "concept",
+      "question": "When the frequency of the applied voltage decreases in a parallel RL circuit,",
+      "options": {
+        "A": "the phase angle, θ_I, becomes less negative.",
+        "B": "Z_EQ increases.",
+        "C": "Z_EQ decreases.",
+        "D": "Both A and B."
+      },
+      "answer": "C",
+      "explanation": "As frequency decreases, X_L = 2πfL decreases, lowering parallel inductive current and reducing total equivalent impedance Z_EQ."
+    },
+    {
+      "id": 32,
+      "type": "solving",
+      "question": "An impedance draws a current i = 10 cos (ωt - 30°) from a voltage, v = 220 sin (ωt + 30°). What is the impedance?",
+      "options": {
+        "A": "15.6 - j15.6",
+        "B": "15.6 + j15.6",
+        "C": "19.1 - j11.1",
+        "D": "11.1 + j19.1"
+      },
+      "answer": "C",
+      "explanation": "Converting current to sine form: i = 10 sin(ωt + 60°). Then Z = (220∠30°) / (10∠60°) = 22∠-30° ≈ 19.1 - j11.1 Ω."
+    },
+    {
+      "id": 33,
+      "type": "concept",
+      "question": "In a parallel RC circuit,",
+      "options": {
+        "A": "I_C lags I_R by 90°",
+        "B": "I_R and I_C are in phase.",
+        "C": "I_C leads I_R by 90°.",
+        "D": "I_R leads I_C by 90°."
+      },
+      "answer": "C",
+      "explanation": "With common voltage across both branches, I_R is in phase with voltage and I_C leads voltage by 90°, so I_C leads I_R by 90°."
+    },
+    {
+      "id": 34,
+      "type": "concept",
+      "question": "If a circuit has an admittance of Y = 0.5 - j0.9, the circuit is",
+      "options": {
+        "A": "resistive",
+        "B": "capacitive",
+        "C": "inductive",
+        "D": "reactive"
+      },
+      "answer": "C",
+      "explanation": "A negative imaginary part (-j0.9) in admittance Y = G + jB indicates inductive susceptance (-jB_L), so the circuit is inductive."
+    },
+    {
+      "id": 35,
+      "type": "solving",
+      "question": "A coil, resistor and capacitor are in parallel. The resistance is 1 Ω; the capacitive susceptance is 1.0 siemens; the inductive susceptance is -1.0 siemens. Then the frequency is cut to half its former value. What will be the admittance vector, G + jB, at the new frequency?",
+      "options": {
+        "A": "1 + j0",
+        "B": "1 - j1.5",
+        "C": "1 + j1.5",
+        "D": "1 - j2"
+      },
+      "answer": "B",
+      "explanation": "G = 1/1 = 1 S. Halving f halves B_C to 0.5 S and doubles |B_L| to 2.0 S (-j2 S). Net B = 0.5 - 2.0 = -1.5 S, giving Y = 1 - j1.5 S."
+    },
+    {
+      "id": 36,
+      "type": "concept",
+      "question": "A branch current of +j250 mA represents",
+      "options": {
+        "A": "250 mA of inductive current.",
+        "B": "250 mA of resistive current.",
+        "C": "250 mA of capacitive current.",
+        "D": "250 mA of in-phase current."
+      },
+      "answer": "C",
+      "explanation": "A positive imaginary (+j) current phasor leads the reference axis by 90°, corresponding to capacitive current."
+    },
+    {
+      "id": 37,
+      "type": "solving",
+      "question": "A capacitor has a capacitive reactance of 400 Ω when connected to a 100 V, 25 Hz supply. Determine its capacitance and the current taken from the supply.",
+      "options": {
+        "A": "15.92 µF; 0.25 A",
+        "B": "15.92 µF; 0.15 A",
+        "C": "15.29 µF; 0.25 A",
+        "D": "15.92 µF; 0.025 A"
+      },
+      "answer": "A",
+      "explanation": "C = 1 / (2π × 25 × 400) ≈ 15.92 µF; I = V / X_C = 100 / 400 = 0.25 A."
+    },
+    {
+      "id": 38,
+      "type": "concept",
+      "question": "What happens to reactive power in a circuit that has both inductors and capacitors?",
+      "options": {
+        "A": "It is dissipated as heat in the circuit.",
+        "B": "It alternates between magnetic and electric fields and is not dissipated.",
+        "C": "It is dissipated as inductive and capacitive fields.",
+        "D": "It is dissipated as kinetic energy within the circuit."
+      },
+      "answer": "B",
+      "explanation": "Reactive power is stored and returned between magnetic fields (inductors) and electric fields (capacitors) without net real dissipation."
+    },
+    {
+      "id": 39,
+      "type": "concept",
+      "question": "How do you compute true power (power dissipated in the circuit) in a circuit where AC voltage and current are out of phase?",
+      "options": {
+        "A": "Multiply RMS voltage times RMS current.",
+        "B": "Subtract apparent power from the power factor.",
+        "C": "Divide apparent power by the power factor.",
+        "D": "Multiply apparent power times the power factor."
+      },
+      "answer": "D",
+      "explanation": "True power P = S × PF = V_rms I_rms cos θ, equal to apparent power multiplied by power factor."
+    },
+    {
+      "id": 40,
+      "type": "concept",
+      "question": "In a parallel RC circuit,",
+      "options": {
+        "A": "V_A and I_R are in phase.",
+        "B": "V_A and I_C are in phase.",
+        "C": "I_C and I_R are in phase.",
+        "D": "V_A and I_R are 90° out of phase."
+      },
+      "answer": "A",
+      "explanation": "Across a pure resistor in parallel with the applied voltage V_A, the resistor current I_R is in phase with V_A."
+    },
+    {
+      "id": 41,
+      "type": "solving",
+      "question": "An alternating voltage given by v = 100 sin 240t volts is applied across a coil of resistance 32 Ω and inductance 100 mH. Determine the circuit impedance.",
+      "options": {
+        "A": "40 ohms",
+        "B": "50 ohms",
+        "C": "20 ohms",
+        "D": "30 ohms"
+      },
+      "answer": "A",
+      "explanation": "ω = 240 rad/s, X_L = ωL = 240 × 0.1 = 24 Ω; Z = √(32² + 24²) = √(1024 + 576) = √1600 = 40 Ω."
+    },
+    {
+      "id": 42,
+      "type": "concept",
+      "question": "What is a sine wave?",
+      "options": {
+        "A": "A constant-voltage, varying-current wave.",
+        "B": "A wave whose amplitude at any given instant can be represented by the projection of a point on a wheel rotating at a uniform speed.",
+        "C": "A wave following the laws of the trigonometric tangent function.",
+        "D": "A wave whose polarity changes in a random manner."
+      },
+      "answer": "B",
+      "explanation": "A sinusoidal waveform corresponds to the uniform circular/phasor projection of a point rotating at constant angular velocity."
+    },
+    {
+      "id": 43,
+      "type": "solving",
+      "question": "A 120 mH inductor has a 50 mA, 1 kHz alternating current flowing through it. Find the p.d. across the inductor",
+      "options": {
+        "A": "36.7 V",
+        "B": "33.7 V",
+        "C": "35.7 V",
+        "D": "37.7 V"
+      },
+      "answer": "D",
+      "explanation": "X_L = 2π (1000) (0.12) ≈ 753.982 Ω; V_L = I X_L = 0.05 A × 753.982 Ω ≈ 37.7 V."
+    },
+    {
+      "id": 44,
+      "type": "concept",
+      "question": "What type of wave is characterized by a rise time significantly faster than the fall time (or vice versa)?",
+      "options": {
+        "A": "Cosine wave.",
+        "B": "Square wave.",
+        "C": "Sawtooth wave.",
+        "D": "Sine wave."
+      },
+      "answer": "C",
+      "explanation": "A sawtooth wave ramps linearly and has an asymmetric fast flyback/rise or fall transition."
+    },
+    {
+      "id": 45,
+      "type": "concept",
+      "question": "What type of wave is made up of sine waves of the fundamental frequency and all the odd harmonics?",
+      "options": {
+        "A": "Square.",
+        "B": "Cosine.",
+        "C": "Sine.",
+        "D": "Tangent."
+      },
+      "answer": "A",
+      "explanation": "Fourier series expansion of a symmetric square wave contains the fundamental frequency and odd harmonics (3rd, 5th, 7th, ...)."
+    },
+    {
+      "id": 46,
+      "type": "concept",
+      "question": "When the frequency of the applied voltage increases in a parallel RC circuit,",
+      "options": {
+        "A": "the phase angle, θ, increases.",
+        "B": "Z_EQ increases.",
+        "C": "Z_EQ decreases.",
+        "D": "Both A and C."
+      },
+      "answer": "D",
+      "explanation": "Increasing frequency increases capacitive susceptance/current (raising phase angle θ) and lowers total parallel impedance Z_EQ."
+    },
+    {
+      "id": 47,
+      "type": "concept",
+      "question": "How many degrees are there in one complete sine wave cycle?",
+      "options": {
+        "A": "90 degrees.",
+        "B": "270 degrees.",
+        "C": "180 degrees.",
+        "D": "360 degrees."
+      },
+      "answer": "D",
+      "explanation": "One full period of a sine wave spans 360° (2π radians)."
+    },
+    {
+      "id": 48,
+      "type": "concept",
+      "question": "In a series RC circuit,",
+      "options": {
+        "A": "V_C and V_R are in phase.",
+        "B": "V_T and I are always in phase",
+        "C": "V_R and I are in phase.",
+        "D": "V_R leads I by 90°."
+      },
+      "answer": "C",
+      "explanation": "In a series RC circuit, the voltage across the resistor V_R is always in phase with the circuit current I."
+    },
+    {
+      "id": 49,
+      "type": "concept",
+      "question": "What is the description of a square wave?",
+      "options": {
+        "A": "A wave with only 300 degrees in one cycle.",
+        "B": "A wave whose periodic function is always negative.",
+        "C": "A wave whose periodic function is always positive.",
+        "D": "A wave that abruptly changes back and forth between two voltage levels and stays at these levels for equal amounts of time."
+      },
+      "answer": "D",
+      "explanation": "A symmetric square wave switches abruptly between two levels with equal dwell times (50% duty cycle)."
+    },
+    {
+      "id": 50,
+      "type": "concept",
+      "question": "What type of wave is made up of sine waves at the fundamental frequency and all the harmonics?",
+      "options": {
+        "A": "Sawtooth wave.",
+        "B": "Square wave.",
+        "C": "Sine wave.",
+        "D": "Cosine wave."
+      },
+      "answer": "A",
+      "explanation": "A sawtooth waveform's Fourier series includes the fundamental and all integer harmonics (both odd and even)."
+    }
+  ]
+}

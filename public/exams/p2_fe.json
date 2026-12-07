@@ -1,0 +1,266 @@
+{
+  "exam": "Physics 2 - Final Exam",
+  "sessions_completed": 0,
+  "questions": [
+    {
+      "id": 1,
+      "type": "concept",
+      "question": "What statement of the second law of thermodynamics states that it is impossible to build a device that operates in a cycle and produces no effect other than the transfer of heat from a lower-temperature body to a higher-temperature body?",
+      "options": {
+        "A": "Kelvin-Planck statement",
+        "B": "Clausius statement",
+        "C": "Kevin statement",
+        "D": "Rankine statement"
+      },
+      "answer": "B",
+      "explanation": "The Clausius statement of the second law says heat cannot spontaneously flow from a colder body to a hotter body without external work."
+    },
+    {
+      "id": 2,
+      "type": "concept",
+      "question": "In alpha decay, what happens to the atomic number of the nucleus?",
+      "options": {
+        "A": "It increases by 2",
+        "B": "It decreases by 2",
+        "C": "It remains the same",
+        "D": "It decreases by 4"
+      },
+      "answer": "B",
+      "explanation": "An alpha particle is a helium-4 nucleus (2 protons, 2 neutrons), so emitting one decreases the atomic number Z by 2 and mass number A by 4."
+    },
+    {
+      "id": 3,
+      "type": "concept",
+      "question": "The Carnot cycle is composed of how many reversible processes?",
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "answer": "C",
+      "explanation": "A Carnot cycle consists of 4 reversible processes: two isothermal (expansion and compression) and two adiabatic (expansion and compression)."
+    },
+    {
+      "id": 4,
+      "type": "concept",
+      "question": "“The entropy change of a system during a process is equal to the net entropy transfer through the system boundary and the entropy generated within the system.” This statement is known as:",
+      "options": {
+        "A": "Clausius theorem",
+        "B": "Second law of thermodynamics",
+        "C": "Entropy balance equation",
+        "D": "Hess's law"
+      },
+      "answer": "C",
+      "explanation": "ΔS_sys = S_in - S_out + S_gen is the entropy balance equation."
+    },
+    {
+      "id": 5,
+      "type": "concept",
+      "question": "Which of the following is TRUE in an adiabatic process?",
+      "options": {
+        "A": "The energy absorbed as heat equals the work done by the environment on the system",
+        "B": "The absorbed as heat equals the change in internal energy",
+        "C": "The work done by the environment on the system equals the change in internal energy",
+        "D": "The work done by the system on its environment equals to the change in internal energy"
+      },
+      "answer": "C",
+      "explanation": "In an adiabatic process, Q = 0, so ΔU = Q + W_on = W_on (work done on the system equals the change in internal energy)."
+    },
+    {
+      "id": 6,
+      "type": "concept",
+      "question": "In a refrigerator or heat pump, work is done on the system to:",
+      "options": {
+        "A": "Convert all heat into work",
+        "B": "Transfer heat from a hot to a cold reservoir",
+        "C": "Transfer heat from a cold to a hot reservoir",
+        "D": "Increase internal energy without heat exchange"
+      },
+      "answer": "C",
+      "explanation": "Refrigerators and heat pumps use work input to move heat opposite its natural gradient—from a cold reservoir to a hot reservoir."
+    },
+    {
+      "id": 7,
+      "type": "concept",
+      "question": "What occurs when two light nuclei combine to form a heavier nucleus?",
+      "options": {
+        "A": "Nuclear fission",
+        "B": "Nuclear fusion",
+        "C": "Alpha decay",
+        "D": "Beta decay"
+      },
+      "answer": "B",
+      "explanation": "Nuclear fusion is the combining (fusing) of light nuclei into a heavier nucleus."
+    },
+    {
+      "id": 8,
+      "type": "concept",
+      "question": "The reason why heat capacity at constant volume and the heat capacity at constant pressure have different values is because:",
+      "options": {
+        "A": "Heat increases the temperature at constant volume but not at constant pressure",
+        "B": "Heat increases the temperature at constant pressure but not at constant volume",
+        "C": "The system does work at constant volume but not at constant pressure",
+        "D": "The system does work at constant pressure but not at constant volume"
+      },
+      "answer": "D",
+      "explanation": "At constant volume, no boundary work is done (W = 0), whereas at constant pressure the gas expands and does work, requiring extra heat for the same temperature rise (C_p > C_v)."
+    },
+    {
+      "id": 9,
+      "type": "concept",
+      "question": "Which of the following is true about a heat engine?",
+      "options": {
+        "A": "It converts heat input to an equivalent amount of work.",
+        "B": "It converts work to an equivalent amount of heat.",
+        "C": "It takes heat in, does work, and loses energy as heat.",
+        "D": "It uses positive work done on the system to transfer heat from a high temperature reservoir to a low temperature reservoir."
+      },
+      "answer": "C",
+      "explanation": "By the second law of thermodynamics, a cyclic heat engine cannot convert 100% of absorbed heat into work—it absorbs heat, produces net work, and rejects waste heat to a cold sink."
+    },
+    {
+      "id": 10,
+      "type": "concept",
+      "question": "What thermodynamic process in which no heat crosses the system boundary is called a:",
+      "options": {
+        "A": "Isothermal process",
+        "B": "Adiabatic process",
+        "C": "Isochoric process",
+        "D": "Isobaric process"
+      },
+      "answer": "B",
+      "explanation": "An adiabatic process is defined by zero heat transfer across the system boundary (Q = 0)."
+    },
+    {
+      "id": 11,
+      "type": "concept",
+      "question": "During adiabatic expansion, work is done by the gas at the cost of the ______ of the gas.",
+      "options": {
+        "A": "heat energy",
+        "B": "internal energy",
+        "C": "pressure energy",
+        "D": "volume"
+      },
+      "answer": "B",
+      "explanation": "With Q = 0 during adiabatic expansion, work done by the gas comes from a decrease in its internal energy (ΔU = -W_by)."
+    },
+    {
+      "id": 12,
+      "type": "concept",
+      "question": "The main characteristic of laser light that allows it to travel long distances without spreading is:",
+      "options": {
+        "A": "Coherence",
+        "B": "Monochromaticity",
+        "C": "Directionality",
+        "D": "High intensity"
+      },
+      "answer": "C",
+      "explanation": "Directionality (low beam divergence) keeps a laser beam tightly focused over long distances."
+    },
+    {
+      "id": 13,
+      "type": "concept",
+      "question": "What states that the thermal efficiencies of all reversible heat engines operating between the same two reservoirs are the same, and that no heat engine is more efficient than a reversible one operating between the same two reservoirs?",
+      "options": {
+        "A": "First law of thermodynamics",
+        "B": "Second law of thermodynamics",
+        "C": "Carnot theorem",
+        "D": "Clausius theorem"
+      },
+      "answer": "C",
+      "explanation": "This is Carnot's theorem."
+    },
+    {
+      "id": 14,
+      "type": "concept",
+      "question": "The wavelength of a photon emitted during an electron transition between two energy levels in an atom is determined by:",
+      "options": {
+        "A": "The difference in energy between the two levels",
+        "B": "The sum of energies of the two levels",
+        "C": "The mass of the electron",
+        "D": "The radius of the atom"
+      },
+      "answer": "A",
+      "explanation": "Photon energy equals the energy difference between levels (ΔE = E_i - E_f = hc/λ), so λ = hc / ΔE."
+    },
+    {
+      "id": 15,
+      "type": "concept",
+      "question": "What occurs when two light waves meet and combine to form a resultant wave?",
+      "options": {
+        "A": "Diffraction",
+        "B": "Refraction",
+        "C": "Interference",
+        "D": "Polarization"
+      },
+      "answer": "C",
+      "explanation": "When two or more light waves overlap and combine into a resultant wave, the phenomenon is interference."
+    },
+    {
+      "id": 16,
+      "type": "concept",
+      "question": "If a heat engine operates in a reversible cycle, its efficiency depends only on:",
+      "options": {
+        "A": "The working substance",
+        "B": "The heat capacities of the substance",
+        "C": "The temperatures of the hot and cold reservoirs",
+        "D": "The pressure of the working substance"
+      },
+      "answer": "C",
+      "explanation": "Reversible (Carnot) efficiency η = 1 - T_c/T_h depends solely on the absolute temperatures of the hot and cold reservoirs."
+    },
+    {
+      "id": 17,
+      "type": "concept",
+      "question": "What happens to the mass number of a nucleus during beta decay?",
+      "options": {
+        "A": "It increases by 1",
+        "B": "It decreases by 1",
+        "C": "It remains unchanged",
+        "D": "It doubles"
+      },
+      "answer": "C",
+      "explanation": "In beta-minus decay, a neutron converts into a proton (Z increases by 1), while total nucleons (mass number A) remain unchanged."
+    },
+    {
+      "id": 18,
+      "type": "concept",
+      "question": "Which series of hydrogen spectrum is visible to the human eye?",
+      "options": {
+        "A": "Lyman",
+        "B": "Balmer",
+        "C": "Paschen",
+        "D": "Brackett"
+      },
+      "answer": "B",
+      "explanation": "The Balmer series includes transitions ending at n = 2, with its main lines falling in the visible spectrum."
+    },
+    {
+      "id": 19,
+      "type": "concept",
+      "question": "In a laser, what refers to more atoms in the excited state than in the ground state?",
+      "options": {
+        "A": "Coherence",
+        "B": "Population inversion",
+        "C": "Stimulated emission",
+        "D": "Spontaneous emission"
+      },
+      "answer": "B",
+      "explanation": "Population inversion occurs when a higher-energy state has more atoms than a lower-energy state, enabling net optical amplification."
+    },
+    {
+      "id": 20,
+      "type": "concept",
+      "question": "For constructive interference, the path difference between two waves must be:",
+      "options": {
+        "A": "An integer multiple of the wavelength (nλ)",
+        "B": "Half an integer multiple of the wavelength [(n+1/2)λ]",
+        "C": "Zero only",
+        "D": "Any value"
+      },
+      "answer": "A",
+      "explanation": "In-phase waves interfere constructively when their path difference is an integer multiple of the wavelength, Δx = nλ (n = 0, ±1, ±2, ...)."
+    }
+  ]
+}

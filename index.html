@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ECE Harina — Exam Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#0f0a1f" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%237c3aed%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27sans-serif%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27%3EEH%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">EH</div>
+        <div>
+          <h1>ECE Harina</h1>
+          <div class="subtitle" id="headerSubtitle">Adaptive Exam Mastery Trainer</div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="userLabel" class="subtitle">Signed out</span>
+        <button id="openAuthModalBtn" type="button" class="btn btn-ghost btn-sm">Sign In / Sign Up</button>
+        <button id="signOutBtn" type="button" class="btn btn-ghost btn-sm hidden">Sign Out</button>
+        <button id="quitBtn" type="button" class="btn btn-ghost hidden" onclick="returnHome()">← Menu</button>
+      </div>
+    </header>
+
+    <!-- EMAIL / PASSWORD AUTH MODAL -->
+    <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div class="card-title" id="authModalTitle" style="margin: 0;">Account Sign In</div>
+          <button id="closeAuthModalBtn" type="button" class="btn btn-ghost btn-sm">✕</button>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="tabSignIn" type="button" class="pill active">Sign In</button>
+          <button id="tabSignUp" type="button" class="pill">Create Account</button>
+        </div>
+
+        <form id="emailAuthForm" class="auth-form">
+          <div>
+            <label for="authEmail">Email</label>
+            <input type="email" id="authEmail" name="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+          <div>
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" name="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required />
+          </div>
+          <div id="authErrorMsg" class="auth-error hidden"></div>
+          <div class="auth-actions">
+            <button id="authSubmitBtn" type="submit" class="btn btn-primary btn-full">Sign In with Email</button>
+            <button id="resetPasswordBtn" type="button" class="btn btn-ghost btn-sm">Send Password Reset Email</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- SETUP VIEW -->
+    <div id="setupView">
+      <div class="card">
+        <div class="card-title">1. Select Question Bank</div>
+        <select id="fileSelect" onchange="loadFileSummary()"></select>
+
+        <div id="summaryPanel" style="margin-top: 18px;">
+          <div class="grid-4">
+            <div class="stat-box">
+              <div class="stat-label">Sessions</div>
+              <div class="stat-value" id="statSessions">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Accuracy</div>
+              <div class="stat-value" id="statAcc">0.0%</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Mastered</div>
+              <div class="stat-value" id="statMastered" style="color: var(--green)">0/0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Weak / Unseen</div>
+              <div class="stat-value" id="statRemaining" style="color: var(--amber)">0</div>
+            </div>
+          </div>
+
+          <div class="progress-bar-wrap" title="Mastery Breakdown">
+            <div id="barMastered" class="seg-mastered" style="width: 0%"></div>
+            <div id="barDeveloping" class="seg-developing" style="width: 0%"></div>
+            <div id="barPractice" class="seg-practice" style="width: 0%"></div>
+            <div id="barUnseen" class="seg-unseen" style="width: 100%"></div>
+          </div>
+          <div id="breakdownText" class="subtitle" style="margin-top: 8px;"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">2. Session Settings</div>
+        <div class="grid-2">
+          <div>
+            <label>Multiple Choice Mode</label>
+            <div class="pill-group" data-group="mc">
+              <div class="pill active" data-val="ad" onclick="selectPill('mc','ad',this)">Adaptive</div>
+              <div class="pill" data-val="y" onclick="selectPill('mc','y',this)">Always On</div>
+              <div class="pill" data-val="n" onclick="selectPill('mc','n',this)">Always Off</div>
+            </div>
+          </div>
+
+          <div>
+            <label>Question Filter</label>
+            <div class="pill-group" data-group="mode">
+              <div class="pill active" data-val="w" onclick="selectPill('mode','w',this)">Weak / Unseen</div>
+              <div class="pill" data-val="a" onclick="selectPill('mode','a',this)">All Questions</div>
+            </div>
+          </div>
+
+          <div>
+            <label>Shuffle Questions</label>
+            <div class="pill-group" data-group="shuffleQ">
+              <div class="pill active" data-val="y" onclick="selectPill('shuffleQ','y',this)">Yes</div>
+              <div class="pill" data-val="n" onclick="selectPill('shuffleQ','n',this)">No</div>
+            </div>
+          </div>
+
+          <div>
+            <label>Shuffle Choices</label>
+            <div class="pill-group" data-group="shuffleC">
+              <div class="pill active" data-val="y" onclick="selectPill('shuffleC','y',this)">Yes</div>
+              <div class="pill" data-val="n" onclick="selectPill('shuffleC','n',this)">No</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <button id="startBtn" type="button" class="btn btn-primary btn-full" onclick="startSession()">Start Grind Session</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ VIEW -->
+    <div id="quizView" class="hidden">
+      <div class="card">
+        <div class="q-meta">
+          <div>
+            <strong id="qCounter">Question 1 / 10</strong>
+            <span class="subtitle" id="qIdLabel" style="margin-left: 8px;">#1</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <span id="qTypeBadge" class="badge badge-concept">Concept</span>
+            <span id="qMasteryBadge" class="badge badge-Unseen">Unseen</span>
+            <span class="badge" style="background:var(--surface-2); color:var(--text);" id="liveScore">Score: 0</span>
+          </div>
+        </div>
+
+        <p class="q-text" id="qText"></p>
+
+        <div id="optionsContainer" class="options-list"></div>
+
+        <div id="freeResponseContainer" class="hidden">
+          <div class="subtitle" id="adaptiveNote" style="margin-bottom: 8px;"></div>
+          <div style="display:flex; gap:10px;">
+            <input type="text" id="freeInput" placeholder="Enter your answer (e.g. 0.25 N or 0.25)..." onkeydown="if(event.key==='Enter') submitFreeAnswer()" />
+            <button id="freeSubmitBtn" type="button" class="btn btn-primary" onclick="submitFreeAnswer()">Submit</button>
+          </div>
+        </div>
+
+        <div id="feedbackBox" class="feedback hidden">
+          <div class="feedback-title" id="feedbackTitle"></div>
+          <div class="explanation" id="feedbackExplanation"></div>
+        </div>
+
+        <div style="margin-top: 18px; display:flex; justify-content: flex-end;">
+          <button id="nextBtn" type="button" class="btn btn-primary hidden" onclick="nextQuestion()">Next Question →</button>
+        </div>
+        <div class="kbd">Shortcuts: Press <strong>A / B / C / D</strong> or <strong>1–4</strong> to answer, <strong>Enter</strong> for next.</div>
+      </div>
+    </div>
+
+    <!-- RESULTS VIEW -->
+    <div id="resultsView" class="hidden">
+      <div class="card" style="text-align: center;">
+        <div class="card-title">Session Complete</div>
+        <div style="font-size: 42px; font-weight: 800; color: var(--accent);" id="finalScore">0 / 0</div>
+        <div class="subtitle" id="finalPct" style="font-size: 16px; margin-bottom: 20px;">0.0%</div>
+        <div id="resultsBreakdown" class="subtitle" style="margin-bottom: 22px;"></div>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="startSession()">Grind Again</button>
+          <button type="button" class="btn btn-ghost" onclick="returnHome()">Back to Menu</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
