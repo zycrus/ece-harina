@@ -59,11 +59,23 @@
       </div>
     </div>
 
+    <nav id="tabs" class="pill-group">
+      <button type="button" class="pill active" data-go="quiz">Quiz</button>
+      <button type="button" class="pill" data-go="pvp">PvP</button>
+      <button type="button" class="pill" data-go="rankings">Rankings</button>
+      <button type="button" class="pill" data-go="profile">Profile</button>
+      <button type="button" class="pill" data-go="settings">Settings</button>
+      <button type="button" class="pill hidden" data-go="admin">Admin</button>
+    </nav>
+
+    <div data-tab="quiz">
     <!-- SETUP VIEW -->
     <div id="setupView">
+      <div id="challengeBox" class="card hidden"></div>
       <div class="card">
         <div class="card-title">1. Select Question Bank</div>
         <select id="fileSelect" onchange="loadFileSummary()"></select>
+        <div id="adminTools" class="hidden" style="margin-top: 14px;"></div>
         <div id="gateNotice" class="auth-error is-info hidden" style="margin-top: 14px;"></div>
 
         <div id="summaryPanel" style="margin-top: 18px;">
@@ -133,6 +145,14 @@
           </div>
         </div>
 
+        <div style="margin-top: 18px;">
+          <label>Show Answers</label>
+          <div class="pill-group" data-group="reveal">
+            <div class="pill active" data-val="q" onclick="selectPill('reveal','q',this)">Every Question</div>
+            <div class="pill" data-val="e" onclick="selectPill('reveal','e',this)">At the End</div>
+          </div>
+        </div>
+
         <div style="margin-top: 22px;">
           <button id="startBtn" type="button" class="btn btn-primary btn-full" onclick="startSession()">Start Grind Session</button>
         </div>
@@ -155,6 +175,7 @@
         </div>
 
         <p class="q-text" id="qText"></p>
+        <div id="qImage"></div>
 
         <div id="optionsContainer" class="options-list"></div>
 
@@ -185,14 +206,19 @@
         <div style="font-size: 42px; font-weight: 800; color: var(--accent);" id="finalScore">0 / 0</div>
         <div class="subtitle" id="finalPct" style="font-size: 16px; margin-bottom: 20px;">0.0%</div>
         <div id="resultsBreakdown" class="subtitle" style="margin-bottom: 22px;"></div>
+        <div id="reviewList" class="review hidden"></div>
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" onclick="startSession()">Grind Again</button>
+          <button type="button" id="grindAgainBtn" class="btn btn-primary" onclick="startSession()">Grind Again</button>
           <button type="button" class="btn btn-ghost" onclick="returnHome()">Back to Menu</button>
         </div>
       </div>
     </div>
 
+    </div>
+
     <!-- SCATTER SLOTS SIMULATOR -->
+    <section id="adminPanel" class="card hidden" data-tab="admin"></section>
+    <section id="hubPanel"></section>
     <section id="slotsPanel" class="card"></section>
   </div>
 

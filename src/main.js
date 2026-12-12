@@ -1,4 +1,8 @@
 import "./style.css";
+import { KINDS, initChallenges, challengesUser, refreshChallenges, saveAttempt } from "./challenges.js";
+import { initUpload, showUpload } from "./upload.js";
+import { questionImage } from "./images.js";
+import { initHub, hubUser, hubLabel, quizAnswer, quizDone } from "./hub.js";
 import { initSlots, rewardCorrect } from "./slots.js";
 import {
   createUserWithEmailAndPassword,
@@ -22,13 +26,15 @@ const $ = (id) => document.getElementById(id);
 initSlots($("slotsPanel"));
 
 const state = {
-  settings: { mc: "ad", mode: "w", shuffleQ: "y", shuffleC: "y" },
+  challenge: null,
+  settings: { reveal: "q", mc: "ad", mode: "w", shuffleQ: "y", shuffleC: "y" },
   manifest: [],
   fileId: "",
   exam: null,
   examCache: {},
   progress: { sessions_completed: 0, questions: {} },
   questions: [],
+  review: [],
   index: 0,
   score: 0,
   answered: false,
@@ -147,10 +153,14 @@ function setupAuthUI() {
 
   onAuthStateChanged(auth, async (user) => {
     state.user = user;
+    await hubUser(user);
+    showUpload(user);
+    challengesUser(user);
     if (user) {
       userLabel.textContent = user.email || "Signed in";
       openBtn.classList.add("hidden");
       signOutBtn.classList.remove("hidden");
+      hubLabel(); // show the username and picture instead of the email
     } else {
       userLabel.textContent = "Signed out";
       openBtn.classList.remove("hidden");
@@ -277,6 +287,7 @@ async function startSession() {
   state.questions = buildSession(state.exam, state.progress.questions, state.settings);
   state.index = 0;
   state.score = 0;
+  state.review = [];
 
   $("setupView").classList.add("hidden");
   $("resultsView").classList.add("hidden");
@@ -291,7 +302,7 @@ function renderQuestion() {
 
   $("qCounter").textContent = `Question ${state.index + 1} / ${state.questions.length}`;
   $("qIdLabel").textContent = `ID #${q.id}`;
-  $("liveScore").textContent = `Score: ${state.score}`;
+  $("liveScore").textContent = state.settings.reveal === "e" ? "Score: hidden" : `Score: ${state.score}`;
 
   const typeBadge = $("qTypeBadge");
   typeBadge.textContent = q.is_solving ? "Solving" : "Concept";
@@ -302,6 +313,7 @@ function renderQuestion() {
   mBadge.className = `badge badge-${q.mastery}`;
 
   $("qText").textContent = q.question;
+  questionImage($("qImage"), state.fileId, q.id, nextQuestion);
   $("feedbackBox").classList.add("hidden");
   $("nextBtn").classList.add("hidden");
 
@@ -355,12 +367,32 @@ async function gradeCurrent(userAns) {
   $("freeSubmitBtn").disabled = true;
 
   const result = evaluateAnswer(userAns, q);
+  const reveal = state.settings.reveal !== "e"; // "e" = hold every answer back until the end
+  quizAnswer(result.isCorrect, reveal, !state.challenge?.practice);
+  state.review.push({
+    n: state.index + 1,
+    question: q.question,
+    ok: result.isCorrect,
+    yours: q.show_options ? `${userAns.toUpperCase()}. ${q.options[userAns.toUpperCase()] ?? ""}` : userAns,
+    correct: `${q.correct_key}. ${result.correctText}`,
+    why: q.explanation,
+  });
   const updated = updateProgress(state.progress.questions[String(q.id)], result.isCorrect);
   state.progress.questions[String(q.id)] = updated;
 
   if (result.isCorrect) {
     state.score += 1;
-    rewardCorrect();
+    if (reveal && !state.challenge?.practice) rewardCorrect();
+  }
+  if (!reveal) {
+    // Only mark what was chosen; correctness is shown on the results page.
+    document.querySelectorAll(".option-btn").forEach((b) => b.dataset.key === userAns.toUpperCase() && b.classList.add("chosen"));
+    $("feedbackBox").classList.add("hidden");
+    const nextBtn = $("nextBtn");
+    nextBtn.textContent = state.index + 1 >= state.questions.length ? "Finish Session →" : "Next Question →";
+    nextBtn.classList.remove("hidden");
+    if (!state.challenge) saveProgress(state.user, state.fileId, state.progress);
+    return;
   }
   $("liveScore").textContent = `Score: ${state.score}`;
 
@@ -395,30 +427,98 @@ async function gradeCurrent(userAns) {
   nextBtn.classList.remove("hidden");
 
   // Save in the background; UI doesn't wait on the network.
-  saveProgress(state.user, state.fileId, state.progress);
+  if (!state.challenge) saveProgress(state.user, state.fileId, state.progress);
+}
+
+function renderReview() {
+  const box = $("reviewList");
+  const held = state.settings.reveal === "e"; // credits were held back only in this mode
+  const hold = (held || state.challenge) && state.review.length;
+  box.classList.toggle("hidden", !hold);
+  if (!hold) return;
+  const owed = state.score; // slot credits were held back with the answers
+  if (held && owed && !state.challenge?.practice) rewardCorrect(owed);
+  showReviewItems(state.review);
+}
+
+function showReviewItems(list) {
+  const box = $("reviewList");
+  box.classList.remove("hidden");
+  box.innerHTML = "<div class='card-title'>Answer review</div>" + list.map((r) =>
+    `<div class="review-item ${r.ok ? "ok" : "bad"}"><b>${r.n}. ${escapeHtml(r.question)}</b>
+      <div>${r.ok ? "✅" : "❌"} Your answer: ${escapeHtml(r.yours)}</div>
+      ${r.ok ? "" : `<div>Correct: ${escapeHtml(r.correct)}</div>`}
+      ${r.why ? `<div class="subtitle">💡 ${escapeHtml(r.why)}</div>` : ""}</div>`).join("");
+}
+
+// Re-open the stored answers of a finished daily or weekly quiz.
+function showChallengeReview(kind, bank, done) {
+  state.challenge = { kind, id: bank.id, practice: true };
+  const score = done.lastScore ?? done.score, total = done.total;
+  $("setupView").classList.add("hidden");
+  $("quizView").classList.add("hidden");
+  $("quitBtn").classList.add("hidden");
+  $("resultsView").classList.remove("hidden");
+  $("grindAgainBtn").classList.add("hidden");
+  $("finalScore").textContent = `${score} / ${total}`;
+  $("finalPct").textContent = `${total ? ((score / total) * 100).toFixed(1) : "0.0"}% (${done.lastScore != null ? "last retake" : "first attempt"})`;
+  $("resultsBreakdown").textContent = `${KINDS[kind]} review.`;
+  showReviewItems(done.review);
 }
 
 async function nextQuestion() {
+  $("qImage").dataset.key = ""; // drop stale image loads and admin buttons
+  $("qImage").innerHTML = "";
   if (state.index + 1 < state.questions.length) {
     state.index += 1;
     renderQuestion();
     return;
   }
-  state.progress.sessions_completed = (state.progress.sessions_completed || 0) + 1;
-  await saveProgress(state.user, state.fileId, state.progress);
+  if (state.challenge) {
+    const total = state.questions.length;
+    await saveAttempt(state.user, state.challenge.kind, state.challenge.id,
+      state.challenge.practice ? { lastScore: state.score, total, review: state.review } : { score: state.score, total, review: state.review });
+  } else {
+    state.progress.sessions_completed = (state.progress.sessions_completed || 0) + 1;
+    await saveProgress(state.user, state.fileId, state.progress);
+  }
   const summary = summarize(state.exam, state.progress.questions, state.progress.sessions_completed);
 
   const tot = state.questions.length;
   const pct = tot ? ((state.score / tot) * 100).toFixed(1) : "0.0";
   $("quizView").classList.add("hidden");
   $("resultsView").classList.remove("hidden");
+  $("grindAgainBtn").classList.toggle("hidden", !!state.challenge);
+  renderReview();
   $("finalScore").textContent = `${state.score} / ${tot}`;
+  quizDone();
   $("finalPct").textContent = `${pct}% Session Accuracy`;
-  $("resultsBreakdown").textContent =
+  $("resultsBreakdown").textContent = state.challenge ? `${KINDS[state.challenge.kind]} completed.` :
     `Saved to ${state.fileId} · Overall Mastered: ${summary.counts.Mastered}/${summary.total_questions} · Sessions Completed: ${summary.sessions_completed}`;
 }
 
+// Daily and weekly quizzes run on a one-off bank that is not part of the normal progress tracking.
+async function startChallenge(kind, bank, practice = false) {
+  state.challenge = { kind, id: bank.id, practice };
+  state.fileId = `${kind}-${bank.id}`;
+  state.exam = normalizeExam({ exam: bank.title, questions: bank.questions }, bank.title);
+  state.progress = { sessions_completed: 0, questions: {} };
+  state.questions = buildSession(state.exam, {}, { mc: "ad", mode: "a", shuffleQ: "y", shuffleC: "y" });
+  state.index = 0;
+  state.score = 0;
+  state.review = [];
+  // The first attempt earns points. Marking it at the start stops quit-and-restart point farming.
+  if (!practice) await saveAttempt(state.user, kind, bank.id);
+  $("setupView").classList.add("hidden");
+  $("resultsView").classList.add("hidden");
+  $("quizView").classList.remove("hidden");
+  $("quitBtn").classList.remove("hidden");
+  renderQuestion();
+}
+
 async function returnHome() {
+  state.challenge = null;
+  refreshChallenges();
   $("quizView").classList.add("hidden");
   $("resultsView").classList.add("hidden");
   $("quitBtn").classList.add("hidden");
@@ -439,8 +539,8 @@ document.addEventListener("keydown", (e) => {
     closeAuthModal();
     return;
   }
-  if ($("quizView").classList.contains("hidden")) return;
-  if (e.target.closest?.("#slotsPanel")) return;
+  if ($("quizView").classList.contains("hidden") || $("quizView").closest("[data-tab].hidden")) return;
+  if (e.target.closest?.("#slotsPanel, #hubPanel, #tabs, #qImage")) return;
   const q = state.questions[state.index];
   if (!q) return;
 
@@ -458,4 +558,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+initChallenges(startChallenge, showChallengeReview);
+initUpload($("adminTools"), loadBanks);
+initHub(() => ({ fileId: state.fileId, exam: state.exam, load: loadExam }));
 init();
