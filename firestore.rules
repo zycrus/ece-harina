@@ -7,6 +7,45 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
 
+    // Daily and weekly quizzes: everyone signed in reads, only admins publish.
+    match /challenges/{kind} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /users/{uid}/challenges/{kind} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Public profile and scores (rankings). Scores are client-written.
+    match /players/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // PvP matches: get by code only; each player edits only their own entry.
+    match /matches/{code} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && request.resource.data.host == request.auth.uid;
+      allow update: if request.auth != null
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['players'])
+        && request.resource.data.players.diff(resource.data.players).affectedKeys().hasOnly([request.auth.uid])
+        && request.resource.data.players.size() <= 2;
+    }
+
+    // Admins are added by hand in the Firebase console; the app can never write here.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Question images: everyone signed in can view, only admins can change.
+    match /questionImages/{id} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
     // Question banks: readable by signed-in users only, never writable from the client.
     // (Uploads are done with the Admin SDK via `npm run seed`, which bypasses these rules.)
     //
@@ -17,7 +56,14 @@ service cloud.firestore {
     }
     match /exams/{examId} {
       allow read: if request.auth != null;
-      allow write: if false;
+      allow write: if request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+
+      match /questions/{qid} {
+        allow read: if request.auth != null;
+        allow write: if request.auth != null
+          && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+      }
     }
   }
 }

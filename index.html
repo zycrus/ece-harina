@@ -59,11 +59,23 @@
       </div>
     </div>
 
+    <nav id="tabs" class="pill-group">
+      <button type="button" class="pill active" data-go="quiz">Quiz</button>
+      <button type="button" class="pill" data-go="pvp">PvP</button>
+      <button type="button" class="pill" data-go="rankings">Rankings</button>
+      <button type="button" class="pill" data-go="profile">Profile</button>
+      <button type="button" class="pill" data-go="settings">Settings</button>
+      <button type="button" class="pill hidden" data-go="admin">Admin</button>
+    </nav>
+
+    <div data-tab="quiz">
     <!-- SETUP VIEW -->
     <div id="setupView">
+      <div id="challengeBox" class="card hidden"></div>
       <div class="card">
         <div class="card-title">1. Select Question Bank</div>
         <select id="fileSelect" onchange="loadFileSummary()"></select>
+        <div id="adminTools" class="hidden" style="margin-top: 14px;"></div>
         <div id="gateNotice" class="auth-error is-info hidden" style="margin-top: 14px;"></div>
 
         <div id="summaryPanel" style="margin-top: 18px;">
@@ -102,8 +114,8 @@
           <div>
             <label>Multiple Choice Mode</label>
             <div class="pill-group" data-group="mc">
-              <div class="pill active" data-val="ad" onclick="selectPill('mc','ad',this)">Adaptive</div>
-              <div class="pill" data-val="y" onclick="selectPill('mc','y',this)">Always On</div>
+              <div class="pill" data-val="ad" onclick="selectPill('mc','ad',this)">Adaptive</div>
+              <div class="pill active" data-val="y" onclick="selectPill('mc','y',this)">Always On</div>
               <div class="pill" data-val="n" onclick="selectPill('mc','n',this)">Always Off</div>
             </div>
           </div>
@@ -111,25 +123,33 @@
           <div>
             <label>Question Filter</label>
             <div class="pill-group" data-group="mode">
-              <div class="pill active" data-val="w" onclick="selectPill('mode','w',this)">Weak / Unseen</div>
-              <div class="pill" data-val="a" onclick="selectPill('mode','a',this)">All Questions</div>
+              <div class="pill" data-val="w" onclick="selectPill('mode','w',this)">Weak / Unseen</div>
+              <div class="pill active" data-val="a" onclick="selectPill('mode','a',this)">All Questions</div>
             </div>
           </div>
 
           <div>
             <label>Shuffle Questions</label>
             <div class="pill-group" data-group="shuffleQ">
-              <div class="pill active" data-val="y" onclick="selectPill('shuffleQ','y',this)">Yes</div>
-              <div class="pill" data-val="n" onclick="selectPill('shuffleQ','n',this)">No</div>
+              <div class="pill" data-val="y" onclick="selectPill('shuffleQ','y',this)">Yes</div>
+              <div class="pill active" data-val="n" onclick="selectPill('shuffleQ','n',this)">No</div>
             </div>
           </div>
 
           <div>
             <label>Shuffle Choices</label>
             <div class="pill-group" data-group="shuffleC">
-              <div class="pill active" data-val="y" onclick="selectPill('shuffleC','y',this)">Yes</div>
-              <div class="pill" data-val="n" onclick="selectPill('shuffleC','n',this)">No</div>
+              <div class="pill" data-val="y" onclick="selectPill('shuffleC','y',this)">Yes</div>
+              <div class="pill active" data-val="n" onclick="selectPill('shuffleC','n',this)">No</div>
             </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <label>Show Answers</label>
+          <div class="pill-group" data-group="reveal">
+            <div class="pill active" data-val="q" onclick="selectPill('reveal','q',this)">Every Question</div>
+            <div class="pill" data-val="e" onclick="selectPill('reveal','e',this)">At the End</div>
           </div>
         </div>
 
@@ -155,6 +175,7 @@
         </div>
 
         <p class="q-text" id="qText"></p>
+        <div id="qImage"></div>
 
         <div id="optionsContainer" class="options-list"></div>
 
@@ -185,14 +206,19 @@
         <div style="font-size: 42px; font-weight: 800; color: var(--accent);" id="finalScore">0 / 0</div>
         <div class="subtitle" id="finalPct" style="font-size: 16px; margin-bottom: 20px;">0.0%</div>
         <div id="resultsBreakdown" class="subtitle" style="margin-bottom: 22px;"></div>
+        <div id="reviewList" class="review hidden"></div>
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary" onclick="startSession()">Grind Again</button>
+          <button type="button" id="grindAgainBtn" class="btn btn-primary" onclick="startSession()">Grind Again</button>
           <button type="button" class="btn btn-ghost" onclick="returnHome()">Back to Menu</button>
         </div>
       </div>
     </div>
 
+    </div>
+
     <!-- SCATTER SLOTS SIMULATOR -->
+    <section id="adminPanel" class="card hidden" data-tab="admin"></section>
+    <section id="hubPanel"></section>
     <section id="slotsPanel" class="card"></section>
   </div>
 
