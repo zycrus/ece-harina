@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#f1e8d4"/>
+  <g fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+    
+    
+    <path d="M 32 16 H 576 A 48 48 0 0 1 624 64 V 736 A 48 48 0 0 1 576 784 H 32 V 16 Z" stroke-width="24" />
+    
+    
+    <line x1="100" y1="64" x2="100" y2="584" stroke-width="24" />
+    <line x1="100" y1="632" x2="100" y2="736" stroke-width="24" />
+    
+    
+    <rect x="220" y="132" width="288" height="156" rx="8" stroke-width="24" />
+    <line x1="272" y1="184" x2="460" y2="184" stroke-width="24" />
+    <line x1="272" y1="236" x2="460" y2="236" stroke-width="24" />
+
+    
+    <path d="M 210 64 H 532 A 44 44 0 0 0 576 108 V 560" stroke-width="24" />
+    <path d="M 526 736 H 196 A 44 44 0 0 0 152 692 V 240" stroke-width="24" />
+
+    
+    <path d="M 364 348 C 364 348 260 440 260 490 A 52 52 0 0 0 346 530 C 344 552 332 568 320 580 H 408 C 396 568 384 552 382 530 A 52 52 0 0 0 468 490 C 468 440 364 348 364 348 Z" stroke-width="24" />
+
+    
+    <path d="M 136 116 L 156 62 L 176 116 M 143 98 H 169" stroke-width="12" />
+    <path d="M 156 144 C 156 144 134 164 134 176 A 12 12 0 0 0 152 186 C 151 191 148 195 145 198 H 167 C 164 195 161 191 160 186 A 12 12 0 0 0 178 176 C 178 164 156 144 156 144 Z" fill="#000000" stroke="none" />
+
+    
+    <g transform="translate(572, 684) rotate(180)">
+      <path d="M -20 54 L 0 0 L 20 54 M -13 36 H 13" stroke-width="12" />
+      <path d="M 0 82 C 0 82 -22 102 -22 114 A 12 12 0 0 0 -4 124 C -5 129 -8 133 -11 136 H 11 C 8 133 5 129 4 124 A 12 12 0 0 0 22 114 C 22 102 0 82 0 82 Z" fill="#000000" stroke="none" />
+    </g>
+
+    
+    <path d="M 700 224 L 734 136 L 768 224 V 748 A 34 34 0 0 1 734 782 A 34 34 0 0 1 700 748 Z" stroke-width="24" />
+    <line x1="700" y1="224" x2="768" y2="224" stroke-width="24" />
+    <line x1="700" y1="724" x2="768" y2="724" stroke-width="24" />
+
+  </g>
+</svg>

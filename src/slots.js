@@ -68,10 +68,18 @@ export function spinGrid(bet = BET, bonus = false, bought = false) {
   return { steps, win: round(total + bet * SCALE * scatterPay), added, scatters };
 }
 
+// Card art lives in public/cards. "7♦" -> card-7-diamonds.svg, the joker -> card-joker-scatter.svg.
+const SUITS = { "♠": "spades", "♥": "hearts", "♦": "diamonds", "♣": "clubs" };
+const base = import.meta.env?.BASE_URL ?? "/";
+const cardName = (card) => (card === SCATTER ? "joker" : `${card.slice(0, -1)}-${SUITS[card.slice(-1)]}`);
+const cardUrl = (card) => `${base}cards/card-${card === SCATTER ? "joker-scatter" : cardName(card)}.svg`;
+
 function paint(el, card) {
-  el.textContent = card;
-  el.classList.toggle("red", /[♥♦]/.test(card));
-  el.classList.toggle("joker", card === SCATTER);
+  el.dataset.card = card;
+  let img = el.firstElementChild;
+  if (!img) img = el.appendChild(document.createElement("img"));
+  img.src = cardUrl(card);
+  img.alt = card === SCATTER ? "Joker (scatter)" : cardName(card).replace("-", " of ");
 }
 
 let audio;
@@ -123,6 +131,7 @@ export function initSlots(root) {
     </details>`;
   const q = (s) => root.querySelector(s);
   const gridEl = q(".slot-grid"), spinBtn = q(".slot-spin"), msg = q(".slot-msg");
+  SYMBOLS.forEach(([card]) => { new Image().src = cardUrl(card); });
   const cells = Array.from({ length: COLS * ROWS }, () => {
     const el = document.createElement("div");
     el.className = "slot-cell";
@@ -218,7 +227,7 @@ export function initSlots(root) {
       const { grid, winners, level } = r.steps[n];
       showMult(inBonus, level);
       cells.forEach((c, i) => {
-        const changed = n > 0 && c.textContent !== grid[i];
+        const changed = n > 0 && c.dataset.card !== grid[i];
         paint(c, grid[i]);
         c.classList.remove("drop", "win");
         void c.offsetWidth;

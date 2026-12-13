@@ -11,7 +11,8 @@ import {
   signOut,
   onAuthStateChanged,
 } from "firebase/auth";
-import { auth, firebaseEnabled } from "./firebase.js";
+import { auth, db, firebaseEnabled } from "./firebase.js";
+import { doc, setDoc, deleteDoc, getDocs, collection } from "firebase/firestore";
 import { loadProgress, saveProgress } from "./store.js";
 import { fetchBank, listBanks } from "./banks.js";
 import {
@@ -27,7 +28,7 @@ initSlots($("slotsPanel"));
 
 const state = {
   challenge: null,
-  settings: { reveal: "q", mc: "ad", mode: "w", shuffleQ: "y", shuffleC: "y" },
+  settings: { reveal: "q", mc: "y", mode: "a", shuffleQ: "n", shuffleC: "n" },
   manifest: [],
   fileId: "",
   exam: null,
@@ -158,15 +159,19 @@ function setupAuthUI() {
     challengesUser(user);
     if (user) {
       userLabel.textContent = user.email || "Signed in";
+      $("accountInfo").textContent = `Signed in as ${user.email || "your account"}`;
       openBtn.classList.add("hidden");
       signOutBtn.classList.remove("hidden");
       hubLabel(); // show the username and picture instead of the email
     } else {
       userLabel.textContent = "Signed out";
+      $("accountInfo").textContent = "Signed out";
       openBtn.classList.remove("hidden");
       signOutBtn.classList.add("hidden");
     }
     await loadBanks();
+    await syncResume();
+    renderResume();
   });
 }
 
@@ -277,6 +282,8 @@ async function startSession() {
   const id = $("fileSelect").value || state.fileId;
   if (!id) return;
   state.fileId = id;
+  state.challenge = null;
+  if (!replaceOk(`bank-${id}`)) return;
   try {
     await refreshSummary();
   } catch (err) {
@@ -299,6 +306,7 @@ async function startSession() {
 function renderQuestion() {
   const q = state.questions[state.index];
   state.answered = false;
+  saveResume();
 
   $("qCounter").textContent = `Question ${state.index + 1} / ${state.questions.length}`;
   $("qIdLabel").textContent = `ID #${q.id}`;
@@ -474,6 +482,7 @@ async function nextQuestion() {
     renderQuestion();
     return;
   }
+  clearResume(slotOf()); // finished, nothing left to continue
   if (state.challenge) {
     const total = state.questions.length;
     await saveAttempt(state.user, state.challenge.kind, state.challenge.id,
@@ -497,8 +506,116 @@ async function nextQuestion() {
     `Saved to ${state.fileId} · Overall Mastered: ${summary.counts.Mastered}/${summary.total_questions} · Sessions Completed: ${summary.sessions_completed}`;
 }
 
+// ---------- continue unfinished quizzes ----------
+// Every quiz keeps its own saved spot (one per question bank, one per daily/weekly quiz).
+// Saved in this browser and in the account, so it can be continued on another device too.
+const slotOf = () => (state.challenge ? `challenge-${state.challenge.kind}` : `bank-${state.fileId}`);
+const resumeKey = () => (state.user ? `eh-resume:${state.user.uid}` : null);
+const validSnap = (s) => s && typeof s === "object" && typeof s.slot === "string" && Array.isArray(s.questions)
+  && Array.isArray(s.review) && Number.isFinite(s.index) && s.index < s.questions.length;
+function readSlots() {
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem(resumeKey())); } catch { /* start empty */ }
+  if (!raw || typeof raw !== "object") return {};
+  // The first version saved one bare snapshot with no slot name. Move it into the new format.
+  if (Array.isArray(raw.questions) && raw.fileId) {
+    const slot = `bank-${raw.fileId}`;
+    raw = { [slot]: { ...raw, slot, savedAt: raw.savedAt || Date.now(), challenge: raw.challenge || null } };
+  }
+  return Object.fromEntries(Object.entries(raw).filter(([, s]) => validSnap(s)));
+}
+function writeSlots(slots) {
+  try { localStorage.setItem(resumeKey(), JSON.stringify(slots)); } catch { /* storage full: still saved in the account */ }
+}
+const slotDoc = (slot) => doc(db, "users", state.user.uid, "resume", encodeURIComponent(slot));
+
+function saveResume() {
+  if (!state.user || !state.questions.length) return;
+  const slot = slotOf();
+  const snap = {
+    slot, savedAt: Date.now(), fileId: state.fileId, title: state.exam?.exam || state.fileId,
+    challenge: state.challenge, questions: state.questions, index: state.index,
+    score: state.score, review: state.review, settings: state.settings,
+  };
+  const slots = readSlots();
+  slots[slot] = snap;
+  writeSlots(slots);
+  const data = JSON.stringify(snap);
+  if (db && data.length < 900000) { // Firestore documents are limited to 1 MB
+    setDoc(slotDoc(slot), { data, savedAt: snap.savedAt }).catch((e) => console.warn("Resume not synced:", e));
+  }
+}
+function clearResume(slot) {
+  if (!state.user) return;
+  const slots = readSlots();
+  delete slots[slot];
+  writeSlots(slots);
+  if (db) deleteDoc(slotDoc(slot)).catch((e) => console.warn("Resume not cleared:", e));
+  renderResume();
+}
+// Pull saved spots from the account so quizzes started on another device show up.
+async function syncResume() {
+  if (!state.user || !db) return;
+  try {
+    const slots = readSlots();
+    for (const d of (await getDocs(collection(db, "users", state.user.uid, "resume"))).docs) {
+      const remote = JSON.parse(d.data().data);
+      if (!slots[remote.slot] || slots[remote.slot].savedAt < remote.savedAt) slots[remote.slot] = remote;
+    }
+    writeSlots(slots);
+  } catch (e) { console.warn("Resume not loaded:", e); }
+}
+function renderResume() {
+  const box = $("resumeBox");
+  const list = state.user ? Object.values(readSlots()).sort((a, b) => b.savedAt - a.savedAt) : [];
+  box.classList.toggle("hidden", !list.length);
+  if (!list.length) return;
+  box.innerHTML = `<div class="card-title">Unfinished quizzes</div>` + list.map((s, i) => `
+    <div class="resume-row"><div><b>${escapeHtml(s.title)}</b>${s.challenge ? " (daily/weekly)" : ""}
+      <div class="subtitle">Question ${s.index + 1} of ${s.questions.length} | ${s.score} correct so far | ${new Date(s.savedAt).toLocaleString()}</div></div>
+      <div><button type="button" class="btn btn-primary" data-go="${i}">Continue</button>
+      <button type="button" class="btn btn-ghost" data-drop="${i}">Discard</button></div></div>`).join("");
+  box.querySelectorAll("[data-go]").forEach((b) => (b.onclick = () => resumeSession(list[b.dataset.go])));
+  box.querySelectorAll("[data-drop]").forEach((b) => (b.onclick = () => {
+    const s = list[b.dataset.drop];
+    if (confirm(`Discard your unfinished "${s.title}" quiz?`)) clearResume(s.slot);
+  }));
+}
+// Starting a quiz replaces its own saved spot, so ask first.
+const replaceOk = (slot) => !readSlots()[slot] || confirm("You have an unfinished run of this quiz. Starting again replaces it. Continue?");
+
+async function resumeSession(snap) {
+  state.challenge = snap.challenge || null;
+  state.fileId = snap.fileId;
+  try {
+    if (state.challenge) { // one-off bank: rebuild the exam from the saved questions
+      state.exam = normalizeExam({ exam: snap.title, questions: snap.questions }, snap.title);
+      state.progress = { sessions_completed: 0, questions: {} };
+    } else {
+      const opt = [...$("fileSelect").options].find((o) => o.value === snap.fileId);
+      if (opt) $("fileSelect").value = snap.fileId;
+      await refreshSummary();
+    }
+  } catch (err) {
+    console.error(err);
+    alert("Could not load that question bank.");
+    return;
+  }
+  state.settings = { ...state.settings, ...snap.settings };
+  state.questions = snap.questions;
+  state.index = snap.index;
+  state.score = snap.score;
+  state.review = snap.review.filter((r) => r.n <= snap.index); // drop a half-finished question
+  $("setupView").classList.add("hidden");
+  $("resultsView").classList.add("hidden");
+  $("quizView").classList.remove("hidden");
+  $("quitBtn").classList.remove("hidden");
+  renderQuestion();
+}
+
 // Daily and weekly quizzes run on a one-off bank that is not part of the normal progress tracking.
 async function startChallenge(kind, bank, practice = false) {
+  if (!replaceOk(`challenge-${kind}`)) return refreshChallenges();
   state.challenge = { kind, id: bank.id, practice };
   state.fileId = `${kind}-${bank.id}`;
   state.exam = normalizeExam({ exam: bank.title, questions: bank.questions }, bank.title);
@@ -519,6 +636,7 @@ async function startChallenge(kind, bank, practice = false) {
 async function returnHome() {
   state.challenge = null;
   refreshChallenges();
+  renderResume();
   $("quizView").classList.add("hidden");
   $("resultsView").classList.add("hidden");
   $("quitBtn").classList.add("hidden");

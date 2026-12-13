@@ -2,7 +2,7 @@
 import { doc, getDoc, setDoc, updateDoc, onSnapshot, runTransaction, increment,
   collection, query, orderBy, limit, getDocs } from "firebase/firestore";
 import { db } from "./firebase.js";
-import { questionImage } from "./images.js";
+import { questionImage, isAdmin } from "./images.js";
 import { setSlotSound } from "./slots.js";
 import { TEMPLATES, OLD_DEFAULTS } from "./themes.js";
 import { buildSession } from "./engine.js";
@@ -30,7 +30,7 @@ function apply() {
   slots.classList.toggle("slots-float", prefs.slots === "float");
   for (const side of ["left", "right"]) document.body.classList.toggle(`slots-${side}`, prefs.slots === side);
   if (prefs.slots === "top") $("tabs").after(slots);
-  else $("hubPanel").after(slots);
+  else $("adminPanel").after(slots);
   try { localStorage.setItem("eh-prefs", JSON.stringify(prefs)); } catch { /* not saved */ }
 }
 
@@ -80,6 +80,7 @@ export const hubLabel = () => showUser();
 export async function hubUser(u) {
   stop?.(); stop = null; match = null;
   user = u; profile = {};
+  featuresUser(u);
   $("pvpArena").classList.add("hidden");
   $("pvpBody").textContent = "";
   $("rankBody").textContent = "";
@@ -164,6 +165,7 @@ function fire(side, dmg) {
 
 async function createMatch() {
   const { fileId, exam } = ctx();
+  if (!features.pvp) return say("PvP is turned off by the admin.");
   if (!user || !exam) return say("Sign in and pick a question bank first.");
   const ids = buildSession(exam, {}, { mc: "y", mode: "a", shuffleQ: "y", shuffleC: "n" })
     .filter((q) => Object.keys(q.options).length).slice(0, 10).map((q) => q.id);
@@ -173,6 +175,7 @@ async function createMatch() {
 }
 
 async function joinMatch() {
+  if (!features.pvp) return say("PvP is turned off by the admin.");
   const code = $("pvpCode").value.trim().toUpperCase();
   if (!user || !code) return say("Sign in and enter a match code.");
   const ref = doc(db, "matches", code);
@@ -262,20 +265,70 @@ async function rankings() {
   } catch (e) { body.textContent = `Could not load rankings (${e.code || e.message}).`; }
 }
 
+const icon = (file) => `<img src="${import.meta.env.BASE_URL}${file}" alt="">`;
+const GEAR = icon("settings-icon.svg");
+const BACK = icon("back-button.svg");
+let tab = "quiz";
+const features = { pvp: true, rankings: true };
+
 function showTab(name) {
+  if (features[name] === false) name = "quiz"; // a feature the admin switched off
+  tab = name;
   document.querySelectorAll("[data-tab]").forEach((el) => el.classList.toggle("hidden", el.dataset.tab !== name));
   $("tabs").querySelectorAll("button").forEach((b) => {
     b.classList.toggle("active", b.dataset.go === name);
     b.setAttribute("aria-current", b.dataset.go === name);
   });
+  const open = name === "settings"; // the corner button doubles as the way back
+  $("settingsBtn").innerHTML = open ? BACK : GEAR;
+  $("settingsBtn").setAttribute("aria-label", open ? "Back to the quiz" : "Settings");
+  $("settingsBtn").title = open ? "Back" : "Settings";
   if (name === "rankings") rankings();
+}
+
+// Admin switches for the PvP and Rankings features (stored for everyone in settings/features).
+let stopFeatures = null;
+function applyFeatures(data = {}) {
+  features.pvp = data.pvp !== false;
+  features.rankings = data.rankings !== false;
+  for (const k of ["pvp", "rankings"]) document.querySelector(`[data-go="${k}"]`).classList.toggle("hidden", !features[k]);
+  if (features[tab] === false) showTab("quiz");
+}
+async function featuresUser(u) {
+  stopFeatures?.(); stopFeatures = null;
+  applyFeatures();
+  const box = $("adminFeatures");
+  box.innerHTML = "";
+  if (!u) return;
+  stopFeatures = onSnapshot(doc(db, "settings", "features"), (s) => {
+    applyFeatures(s.data());
+    box.querySelectorAll("input").forEach((i) => (i.checked = features[i.dataset.f]));
+  }, () => {});
+  if (!(await isAdmin(u.uid))) return;
+  box.innerHTML = `<div class="card-title">Features for everyone</div>
+    <label><input type="checkbox" data-f="pvp"> PvP tab</label>
+    <label><input type="checkbox" data-f="rankings"> Rankings tab</label>`;
+  box.querySelectorAll("input").forEach((i) => {
+    i.checked = features[i.dataset.f];
+    i.onchange = () => setDoc(doc(db, "settings", "features"), { [i.dataset.f]: i.checked }, { merge: true })
+      .catch((e) => { i.checked = !i.checked; console.warn("Setting not saved:", e); });
+  });
 }
 
 export function initHub(context) {
   ctx = context;
   const opt = (v, t) => `<option value="${v}">${t}</option>`;
   $("hubPanel").innerHTML = `
-    <div class="card hidden" data-tab="settings">
+    <div class="card hidden" data-tab="settings"><div class="card-title">Profile</div>
+      <form id="pf-form" class="auth-form">
+        <input type="text" id="pf-name" placeholder="Username" maxlength="24" required>
+        <input type="text" id="pf-school" placeholder="School" maxlength="60">
+        <input type="text" id="pf-bio" placeholder="About you" maxlength="120">
+        <label>Profile picture<input type="file" id="pf-photo" accept="image/*"></label>
+        <button class="btn btn-primary">Save profile</button><div id="pf-note" class="subtitle"></div>
+      </form>
+    </div>
+    <div class="card hidden" data-tab="settings"><div class="card-title">Appearance and sound</div>
       <label>Slots position<select id="set-slots">${opt("bottom", "Bottom")}${opt("top", "Top")}${opt("left", "Left")}${opt("right", "Right")}${opt("float", "Floating corner")}${opt("hidden", "Hidden")}</select></label>
       <label><input type="checkbox" id="set-sound"> Quiz and PvP sounds</label>
       <label><input type="checkbox" id="set-slotSound"> Slot sounds</label>
@@ -285,15 +338,6 @@ export function initHub(context) {
       ${Object.entries({ bg: "Background", surface: "Panels", accent: "Accent", text: "Text" })
         .map(([k, t]) => `<label>${t} <input type="color" id="c-${k}"></label>`).join("")}
       <button type="button" class="btn btn-ghost" id="c-reset">Reset to template</button>
-    </div>
-    <div class="card hidden" data-tab="profile">
-      <form id="pf-form" class="auth-form">
-        <input type="text" id="pf-name" placeholder="Username" maxlength="24" required>
-        <input type="text" id="pf-school" placeholder="School" maxlength="60">
-        <input type="text" id="pf-bio" placeholder="About you" maxlength="120">
-        <label>Profile picture<input type="file" id="pf-photo" accept="image/*"></label>
-        <button class="btn btn-primary">Save profile</button><div id="pf-note" class="subtitle"></div>
-      </form>
     </div>
     <div class="card hidden" data-tab="pvp">
       <p class="subtitle">Space battle: 10 questions from the selected bank. Correct answers fire your lasers. Faster answers and streaks hit harder.</p>
@@ -325,7 +369,9 @@ export function initHub(context) {
   const run = (fn) => () => fn().catch((e) => say(e.code || e.message));
   $("pvpCreate").onclick = run(createMatch);
   $("pvpJoin").onclick = run(joinMatch);
+  $("settingsBtn").onclick = () => showTab(tab === "settings" ? "quiz" : "settings");
   $("tabs").onclick = (e) => e.target.dataset.go && showTab(e.target.dataset.go);
   $("quitBtn").addEventListener("click", () => showTab("quiz"));
+  showTab("quiz");
   sync();
 }

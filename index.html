@@ -8,13 +8,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <meta name="theme-color" content="#0f0a1f" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%237c3aed%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 font-family=%27sans-serif%27 font-weight=%27800%27 text-anchor=%27middle%27 fill=%27white%27%3EEH%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="/notebook-logo.svg" />
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">
-        <div class="logo">EH+</div>
+        <div class="logo"><img class="logo-svg" src="/notebook-logo.svg" alt="ECE Harina Plus logo"></div>
         <div>
           <h1>ECE Harina Plus</h1>
           <div class="subtitle" id="headerSubtitle">Learn and Earn!</div>
@@ -23,8 +23,7 @@
       <div class="header-actions">
         <span id="userLabel" class="subtitle">Signed out</span>
         <button id="openAuthModalBtn" type="button" class="btn btn-ghost btn-sm">Sign In / Sign Up</button>
-        <button id="signOutBtn" type="button" class="btn btn-ghost btn-sm hidden">Sign Out</button>
-        <button id="quitBtn" type="button" class="btn btn-ghost hidden" onclick="returnHome()">← Menu</button>
+        <button id="quitBtn" type="button" class="icon-btn hidden" onclick="returnHome()" aria-label="Back to menu" title="Back to menu"><img src="/back-button.svg" alt=""></button>
       </div>
     </header>
 
@@ -59,23 +58,22 @@
       </div>
     </div>
 
+    <button id="settingsBtn" type="button" class="settings-fab" aria-label="Settings" title="Settings"></button>
+
     <nav id="tabs" class="pill-group">
       <button type="button" class="pill active" data-go="quiz">Quiz</button>
       <button type="button" class="pill" data-go="pvp">PvP</button>
       <button type="button" class="pill" data-go="rankings">Rankings</button>
-      <button type="button" class="pill" data-go="profile">Profile</button>
-      <button type="button" class="pill" data-go="settings">Settings</button>
-      <button type="button" class="pill hidden" data-go="admin">Admin</button>
     </nav>
 
     <div data-tab="quiz">
     <!-- SETUP VIEW -->
     <div id="setupView">
+      <div id="resumeBox" class="card hidden"></div>
       <div id="challengeBox" class="card hidden"></div>
       <div class="card">
         <div class="card-title">1. Select Question Bank</div>
         <select id="fileSelect" onchange="loadFileSummary()"></select>
-        <div id="adminTools" class="hidden" style="margin-top: 14px;"></div>
         <div id="gateNotice" class="auth-error is-info hidden" style="margin-top: 14px;"></div>
 
         <div id="summaryPanel" style="margin-top: 18px;">
@@ -217,8 +215,18 @@
     </div>
 
     <!-- SCATTER SLOTS SIMULATOR -->
-    <section id="adminPanel" class="card hidden" data-tab="admin"></section>
+    <section id="accountPanel" class="card hidden" data-tab="settings">
+      <div class="card-title">Account</div>
+      <div id="accountInfo" class="subtitle">Signed out</div>
+      <button id="signOutBtn" type="button" class="btn btn-ghost hidden" style="margin-top: 10px;">Sign Out</button>
+    </section>
     <section id="hubPanel"></section>
+    <section id="adminPanel" class="card hidden admin-off" data-tab="settings">
+      <div class="card-title">Admin</div>
+      <div id="adminFeatures"></div>
+      <div id="adminTools" class="hidden"></div>
+      <div id="adminChallenges"></div>
+    </section>
     <section id="slotsPanel" class="card"></section>
   </div>
 

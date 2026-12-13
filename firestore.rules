@@ -7,6 +7,18 @@ service cloud.firestore {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
 
+    // Saved spots in unfinished quizzes, so they can be continued on any device.
+    match /users/{uid}/resume/{slot} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Feature switches (PvP, Rankings): everyone signed in reads, only admins change.
+    match /settings/{doc} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
     // Daily and weekly quizzes: everyone signed in reads, only admins publish.
     match /challenges/{kind} {
       allow read: if request.auth != null;

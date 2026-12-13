@@ -102,7 +102,7 @@ async function fromBank(kind, bankId, title, count, note) {
 }
 
 function renderAdmin() {
-  const panel = $("adminPanel");
+  const panel = $("adminChallenges");
   panel.innerHTML = `<div class="card-title">Daily and weekly quizzes</div>
     <p class="subtitle">Upload a JSON file (also saved to the question banks) or pick questions from a bank that is already uploaded. Publishing replaces the current quiz and lets everyone take it once.</p>` +
     Object.entries(KINDS).map(([kind, label]) => `<div class="challenge-block"><div class="challenge-row"><div><b>${label}</b><div class="subtitle" id="adm-${kind}-note"></div></div>
@@ -156,8 +156,8 @@ export function initChallenges(onStart, onReview) { start = onStart; review = on
 export async function challengesUser(u) {
   user = u;
   const admin = !!u && (await isAdmin(u.uid));
-  document.querySelector('[data-go="admin"]').classList.toggle("hidden", !admin);
+  $("adminPanel").classList.toggle("admin-off", !admin); // the Admin section only exists for admins
   if (admin) renderAdmin();
-  else $("adminPanel").innerHTML = "";
+  else $("adminChallenges").innerHTML = "";
   refreshChallenges();
 }
